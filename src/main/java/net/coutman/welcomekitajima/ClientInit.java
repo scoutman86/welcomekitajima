@@ -15,10 +15,10 @@ import net.coutman.welcomekitajima.init.BlockRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
-import net.minecraft.client.model.geom.ModelLayers;
-import net.minecraft.client.renderer.BiomeColors;
-import net.minecraft.client.renderer.blockentity.SignRenderer;
-import net.minecraft.world.level.FoliageColor;
+import net.minecraft.client.color.world.BiomeColors;
+import net.minecraft.client.color.world.FoliageColors;
+import net.minecraft.client.render.block.entity.SignBlockEntityRenderer;
+import net.minecraft.client.render.entity.model.EntityModelLayers;
 
 @Environment(EnvType.CLIENT)
 public class ClientInit implements ClientModInitializer {
@@ -28,21 +28,21 @@ public class ClientInit implements ClientModInitializer {
 		WoodRegistry.registerWoodTypes();
 
 		EntityModelLayerRegistry.registerModelLayer(
-				ModelLayers.createSignModelName(WoodRegistry.FUYUKI_WOOD_TYPE),
-				SignRenderer::createSignLayer
+				EntityModelLayers.createSign(WoodRegistry.FUYUKI_WOOD_TYPE),
+				SignBlockEntityRenderer::getTexturedModelData
 		);
 		EntityModelLayerRegistry.registerModelLayer(
-				ModelLayers.createSignModelName(WoodRegistry.MIYASHITA_SAKURA_WOOD_TYPE),
-				SignRenderer::createSignLayer
+				EntityModelLayers.createSign(WoodRegistry.MIYASHITA_SAKURA_WOOD_TYPE),
+				SignBlockEntityRenderer::getTexturedModelData
 		);
 		EntityModelLayerRegistry.registerModelLayer(
-				ModelLayers.createSignModelName(WoodRegistry.ASHWOOD_WOOD_TYPE),
-				SignRenderer::createSignLayer
+				EntityModelLayers.createSign(WoodRegistry.ASHWOOD_WOOD_TYPE),
+				SignBlockEntityRenderer::getTexturedModelData
 		);
 
-		BlockEntityRendererRegistry.register(FuyukiSignBlock.FUYUKI_SIGN_BLOCK_ENTITY, SignRenderer::new);
-		BlockEntityRendererRegistry.register(MiyashitaSakuraSignBlock.MIYASHITA_SAKURA_SIGN_BLOCK_ENTITY, SignRenderer::new);
-		BlockEntityRendererRegistry.register(AshwoodSignBlock.ASHWOOD_SIGN_BLOCK_ENTITY, SignRenderer::new);
+		BlockEntityRendererRegistry.register(FuyukiSignBlock.FUYUKI_SIGN_BLOCK_ENTITY, SignBlockEntityRenderer::new);
+		BlockEntityRendererRegistry.register(MiyashitaSakuraSignBlock.MIYASHITA_SAKURA_SIGN_BLOCK_ENTITY, SignBlockEntityRenderer::new);
+		BlockEntityRendererRegistry.register(AshwoodSignBlock.ASHWOOD_SIGN_BLOCK_ENTITY, SignBlockEntityRenderer::new);
 
 		BlockRegistry.clientLoad();
 
@@ -54,16 +54,16 @@ public class ClientInit implements ClientModInitializer {
 		ColorProviderRegistry.BLOCK.register(
 				(state, world, pos, tintIndex) -> {
 					if (world != null && pos != null) {
-						return BiomeColors.getAverageFoliageColor(world, pos);
+						return BiomeColors.getFoliageColor(world, pos);
 					}
-					return FoliageColor.getDefaultColor();
+					return FoliageColors.getDefaultColor();
 				},
 				BlockRegistry.FUYUKI_LEAVES,
 				BlockRegistry.ASHWOOD_LEAVES
 		);
 
 		ColorProviderRegistry.ITEM.register(
-				(stack, tintIndex) -> FoliageColor.getDefaultColor(),
+				(stack, tintIndex) -> FoliageColors.getDefaultColor(),
 				BlockRegistry.FUYUKI_LEAVES,
 				BlockRegistry.ASHWOOD_LEAVES
 		);

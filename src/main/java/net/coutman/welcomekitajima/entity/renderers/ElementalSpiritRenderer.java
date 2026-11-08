@@ -3,19 +3,19 @@ package net.coutman.welcomekitajima.entity.renderers;
 import net.coutman.welcomekitajima.WelcomeKitajima;
 import net.coutman.welcomekitajima.entity.ElementalSpirit;
 import net.coutman.welcomekitajima.entity.models.VexSpiritModel;
-import net.minecraft.client.model.geom.ModelLayers;
-import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.render.entity.EntityRendererFactory;
+import net.minecraft.client.render.entity.MobEntityRenderer;
+import net.minecraft.client.render.entity.model.EntityModelLayers;
+import net.minecraft.util.Identifier;
 
-public class ElementalSpiritRenderer extends MobRenderer<ElementalSpirit, VexSpiritModel<ElementalSpirit>> {
-    public ElementalSpiritRenderer(EntityRendererProvider.Context context) {
-        super(context, new VexSpiritModel<>(context.bakeLayer(ModelLayers.ALLAY)), 0.5f);
+public class ElementalSpiritRenderer extends MobEntityRenderer<ElementalSpirit, VexSpiritModel<ElementalSpirit>> {
+    public ElementalSpiritRenderer(EntityRendererFactory.Context context) {
+        super(context, new VexSpiritModel<>(context.getPart(EntityModelLayers.ALLAY)), 0.5f);
     }
 
     @Override
-    public ResourceLocation getTextureLocation(ElementalSpirit entity) {
+    public Identifier getTexture(ElementalSpirit entity) {
         String elementName = entity.getElement().name().toLowerCase();
-        return new ResourceLocation(WelcomeKitajima.MODID, "textures/entity/spirit/" + elementName + ".png");
+        return new Identifier(WelcomeKitajima.MODID, "textures/entity/spirit/" + elementName + ".png");
     }
 }

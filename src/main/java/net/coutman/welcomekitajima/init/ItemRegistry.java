@@ -1,13 +1,12 @@
 package net.coutman.welcomekitajima.init;
 
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.Registry;
-
 import net.coutman.welcomekitajima.item.*;
 import net.coutman.welcomekitajima.item.specialty.*;
+import net.minecraft.item.BlockItem;
+import net.minecraft.item.Item;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+import net.minecraft.util.Identifier;
 import net.coutman.welcomekitajima.WelcomeKitajima;
 
 public class ItemRegistry {
@@ -44,51 +43,65 @@ public class ItemRegistry {
 	// boss drops
 	public static Item PROJECTION_PYRO_DROP;
 	public static Item PROJECTION_ELECTRO_DROP;
-	// fuyuki
-	public static Item FUYUKI_WOOD;
+	// tree
 	public static Item FUYUKI_LOG;
-	public static Item FUYUKI_PLANKS;
-	public static Item FUYUKI_LEAVES;
-	public static Item FUYUKI_STAIRS;
-	public static Item FUYUKI_SLAB;
-	public static Item FUYUKI_FENCE;
-	public static Item FUYUKI_FENCE_GATE;
-	public static Item FUYUKI_PRESSURE_PLATE;
-	public static Item FUYUKI_BUTTON;
-	public static Item FUYUKI_DOOR;
-	public static Item FUYUKI_TRAPDOOR;
-	public static Item STRIPPED_FUYUKI_LOG;
-	public static Item STRIPPED_FUYUKI_WOOD;
-	// miyashita sakura
-	public static Item MIYASHITA_SAKURA_SAPLING;
-	public static Item MIYASHITA_SAKURA_WOOD;
 	public static Item MIYASHITA_SAKURA_LOG;
-	public static Item MIYASHITA_SAKURA_PLANKS;
-	public static Item MIYASHITA_SAKURA_LEAVES;
-	public static Item MIYASHITA_SAKURA_STAIRS;
-	public static Item MIYASHITA_SAKURA_SLAB;
-	public static Item MIYASHITA_SAKURA_FENCE;
-	public static Item MIYASHITA_SAKURA_FENCE_GATE;
-	public static Item MIYASHITA_SAKURA_PRESSURE_PLATE;
-	public static Item MIYASHITA_SAKURA_BUTTON;
-	public static Item MIYASHITA_SAKURA_DOOR;
-	public static Item MIYASHITA_SAKURA_TRAPDOOR;
-	public static Item STRIPPED_MIYASHITA_SAKURA_LOG;
-	public static Item STRIPPED_MIYASHITA_SAKURA_WOOD;
-	// ashwood
-	public static Item ASHWOOD_WOOD;
 	public static Item ASHWOOD_LOG;
+
+	public static Item FUYUKI_WOOD;
+	public static Item MIYASHITA_SAKURA_WOOD;
+	public static Item ASHWOOD_WOOD;
+
+	public static Item FUYUKI_PLANKS;
+	public static Item MIYASHITA_SAKURA_PLANKS;
 	public static Item ASHWOOD_PLANKS;
+
+	public static Item FUYUKI_LEAVES;
+	public static Item MIYASHITA_SAKURA_LEAVES;
 	public static Item ASHWOOD_LEAVES;
+
+	public static Item FUYUKI_SAPLING;
+	public static Item MIYASHITA_SAKURA_SAPLING;
+	public static Item ASHWOOD_SAPLING;
+
+	public static Item FUYUKI_STAIRS;
+	public static Item MIYASHITA_SAKURA_STAIRS;
 	public static Item ASHWOOD_STAIRS;
+
+	public static Item FUYUKI_SLAB;
+	public static Item MIYASHITA_SAKURA_SLAB;
 	public static Item ASHWOOD_SLAB;
+
+	public static Item FUYUKI_FENCE;
+	public static Item MIYASHITA_SAKURA_FENCE;
 	public static Item ASHWOOD_FENCE;
+
+	public static Item FUYUKI_FENCE_GATE;
+	public static Item MIYASHITA_SAKURA_FENCE_GATE;
 	public static Item ASHWOOD_FENCE_GATE;
+
+	public static Item FUYUKI_PRESSURE_PLATE;
+	public static Item MIYASHITA_SAKURA_PRESSURE_PLATE;
 	public static Item ASHWOOD_PRESSURE_PLATE;
+
+	public static Item FUYUKI_BUTTON;
+	public static Item MIYASHITA_SAKURA_BUTTON;
 	public static Item ASHWOOD_BUTTON;
+
+	public static Item FUYUKI_DOOR;
+	public static Item MIYASHITA_SAKURA_DOOR;
 	public static Item ASHWOOD_DOOR;
+
+	public static Item FUYUKI_TRAPDOOR;
+	public static Item MIYASHITA_SAKURA_TRAPDOOR;
 	public static Item ASHWOOD_TRAPDOOR;
+
+	public static Item STRIPPED_FUYUKI_LOG;
+	public static Item STRIPPED_MIYASHITA_SAKURA_LOG;
 	public static Item STRIPPED_ASHWOOD_LOG;
+
+	public static Item STRIPPED_FUYUKI_WOOD;
+	public static Item STRIPPED_MIYASHITA_SAKURA_WOOD;
 	public static Item STRIPPED_ASHWOOD_WOOD;
 	// fuck off
 	public static Item LABYRINTH_STONE;
@@ -110,26 +123,26 @@ public class ItemRegistry {
 
 	public static void load() {
 		// empty sekai blocks
-		EMPTY_SEKAI_STONE = register("empty_sekai_stone", new BlockItem(BlockRegistry.EMPTY_SEKAI_STONE, new Item.Properties()));
-		EMPTY_SEKAI_TILES = register("empty_sekai_tiles", new BlockItem(BlockRegistry.EMPTY_SEKAI_TILES, new Item.Properties()));
-		EMPTY_SEKAI_TRUSS = register("empty_sekai_truss", new BlockItem(BlockRegistry.EMPTY_SEKAI_TRUSS, new Item.Properties()));
+		EMPTY_SEKAI_STONE = register("empty_sekai_stone", new BlockItem(BlockRegistry.EMPTY_SEKAI_STONE, new Item.Settings()));
+		EMPTY_SEKAI_TILES = register("empty_sekai_tiles", new BlockItem(BlockRegistry.EMPTY_SEKAI_TILES, new Item.Settings()));
+		EMPTY_SEKAI_TRUSS = register("empty_sekai_truss", new BlockItem(BlockRegistry.EMPTY_SEKAI_TRUSS, new Item.Settings()));
 
 		// studiopolis
-		POLISHED_STUDIOPOLIS_CONCRETE = register("polished_studiopolis_concrete", new BlockItem(BlockRegistry.POLISHED_STUDIOPOLIS_CONCRETE, new Item.Properties()));
-		SMOOTH_STUDIOPOLIS_CONCRETE = register("smooth_studiopolis_concrete", new BlockItem(BlockRegistry.SMOOTH_STUDIOPOLIS_CONCRETE, new Item.Properties()));
-		SMOOTH_STUDIOPOLIS_CONCRETE_STAIRS = register("smooth_studiopolis_concrete_stairs", new BlockItem(BlockRegistry.SMOOTH_STUDIOPOLIS_CONCRETE_STAIRS, new Item.Properties()));
-		SMOOTH_STUDIOPOLIS_CONCRETE_SLAB = register("smooth_studiopolis_concrete_slab", new BlockItem(BlockRegistry.SMOOTH_STUDIOPOLIS_CONCRETE_SLAB, new Item.Properties()));
-		STUDIOPOLIS_TILES = register("studiopolis_tiles", new BlockItem(BlockRegistry.STUDIOPOLIS_TILES, new Item.Properties()));
-		STUDIOPOLIS_TILE_STAIRS = register("studiopolis_tile_stairs", new BlockItem(BlockRegistry.STUDIOPOLIS_TILE_STAIRS, new Item.Properties()));
-		STUDIOPOLIS_TILE_SLAB = register("studiopolis_tile_slab", new BlockItem(BlockRegistry.STUDIOPOLIS_TILE_SLAB, new Item.Properties()));
-		STUDIOPOLIS_TILE_PILLAR = register("studiopolis_tile_pillar", new BlockItem(BlockRegistry.STUDIOPOLIS_TILE_PILLAR, new Item.Properties()));
-		STUDIOPOLIS_TRUSS = register("studiopolis_truss", new BlockItem(BlockRegistry.STUDIOPOLIS_TRUSS, new Item.Properties()));
-		STUDIOPOLIS_LAMP = register("studiopolis_lamp", new BlockItem(BlockRegistry.STUDIOPOLIS_LAMP, new Item.Properties()));
+		POLISHED_STUDIOPOLIS_CONCRETE = register("polished_studiopolis_concrete", new BlockItem(BlockRegistry.POLISHED_STUDIOPOLIS_CONCRETE, new Item.Settings()));
+		SMOOTH_STUDIOPOLIS_CONCRETE = register("smooth_studiopolis_concrete", new BlockItem(BlockRegistry.SMOOTH_STUDIOPOLIS_CONCRETE, new Item.Settings()));
+		SMOOTH_STUDIOPOLIS_CONCRETE_STAIRS = register("smooth_studiopolis_concrete_stairs", new BlockItem(BlockRegistry.SMOOTH_STUDIOPOLIS_CONCRETE_STAIRS, new Item.Settings()));
+		SMOOTH_STUDIOPOLIS_CONCRETE_SLAB = register("smooth_studiopolis_concrete_slab", new BlockItem(BlockRegistry.SMOOTH_STUDIOPOLIS_CONCRETE_SLAB, new Item.Settings()));
+		STUDIOPOLIS_TILES = register("studiopolis_tiles", new BlockItem(BlockRegistry.STUDIOPOLIS_TILES, new Item.Settings()));
+		STUDIOPOLIS_TILE_STAIRS = register("studiopolis_tile_stairs", new BlockItem(BlockRegistry.STUDIOPOLIS_TILE_STAIRS, new Item.Settings()));
+		STUDIOPOLIS_TILE_SLAB = register("studiopolis_tile_slab", new BlockItem(BlockRegistry.STUDIOPOLIS_TILE_SLAB, new Item.Settings()));
+		STUDIOPOLIS_TILE_PILLAR = register("studiopolis_tile_pillar", new BlockItem(BlockRegistry.STUDIOPOLIS_TILE_PILLAR, new Item.Settings()));
+		STUDIOPOLIS_TRUSS = register("studiopolis_truss", new BlockItem(BlockRegistry.STUDIOPOLIS_TRUSS, new Item.Settings()));
+		STUDIOPOLIS_LAMP = register("studiopolis_lamp", new BlockItem(BlockRegistry.STUDIOPOLIS_LAMP, new Item.Settings()));
 
 		// misc
-		WOODEN_MIPS_DOOR = register("wooden_mips_door", new BlockItem(BlockRegistry.WOODEN_MIPS_DOOR, new Item.Properties()));
-		SINGLE_STAR_WOODEN_MIPS_DOOR = register("single_star_wooden_mips_door", new BlockItem(BlockRegistry.SINGLE_STAR_WOODEN_MIPS_DOOR, new Item.Properties()));
-		METAL_MIPS_DOOR = register("metal_mips_door", new BlockItem(BlockRegistry.METAL_MIPS_DOOR, new Item.Properties()));
+		WOODEN_MIPS_DOOR = register("wooden_mips_door", new BlockItem(BlockRegistry.WOODEN_MIPS_DOOR, new Item.Settings()));
+		SINGLE_STAR_WOODEN_MIPS_DOOR = register("single_star_wooden_mips_door", new BlockItem(BlockRegistry.SINGLE_STAR_WOODEN_MIPS_DOOR, new Item.Settings()));
+		METAL_MIPS_DOOR = register("metal_mips_door", new BlockItem(BlockRegistry.METAL_MIPS_DOOR, new Item.Settings()));
 
 
 		Vision.register();
@@ -177,74 +190,76 @@ public class ItemRegistry {
 		MIYASHITA_BANNER_PATTERN = register("miyashita_banner_pattern", new MiyashitaSakuraPatternItem());
 
 		// fuyuki
-		FUYUKI_LOG = register("fuyuki_log", new BlockItem(BlockRegistry.FUYUKI_LOG, new Item.Properties()));
-		FUYUKI_WOOD = register("fuyuki_wood", new BlockItem(BlockRegistry.FUYUKI_WOOD, new Item.Properties()));
-		STRIPPED_FUYUKI_LOG = register("stripped_fuyuki_log", new BlockItem(BlockRegistry.STRIPPED_FUYUKI_LOG, new Item.Properties()));
-		STRIPPED_FUYUKI_WOOD = register("stripped_fuyuki_wood", new BlockItem(BlockRegistry.STRIPPED_FUYUKI_WOOD, new Item.Properties()));
-		FUYUKI_LEAVES = register("fuyuki_leaves", new BlockItem(BlockRegistry.FUYUKI_LEAVES, new Item.Properties()));
-		FUYUKI_PLANKS = register("fuyuki_planks", new BlockItem(BlockRegistry.FUYUKI_PLANKS, new Item.Properties()));
-		FUYUKI_STAIRS = register("fuyuki_stairs", new BlockItem(BlockRegistry.FUYUKI_STAIRS, new Item.Properties()));
-		FUYUKI_SLAB = register("fuyuki_slab", new BlockItem(BlockRegistry.FUYUKI_SLAB, new Item.Properties()));
-		FUYUKI_FENCE = register("fuyuki_fence", new BlockItem(BlockRegistry.FUYUKI_FENCE, new Item.Properties()));
-		FUYUKI_FENCE_GATE = register("fuyuki_fence_gate", new BlockItem(BlockRegistry.FUYUKI_FENCE_GATE, new Item.Properties()));
-		FUYUKI_DOOR = register("fuyuki_door", new BlockItem(BlockRegistry.FUYUKI_DOOR, new Item.Properties()));
-		FUYUKI_TRAPDOOR = register("fuyuki_trapdoor", new BlockItem(BlockRegistry.FUYUKI_TRAPDOOR, new Item.Properties()));
-		FUYUKI_PRESSURE_PLATE = register("fuyuki_pressure_plate", new BlockItem(BlockRegistry.FUYUKI_PRESSURE_PLATE, new Item.Properties()));
-		FUYUKI_BUTTON = register("fuyuki_button", new BlockItem(BlockRegistry.FUYUKI_BUTTON, new Item.Properties()));
+		FUYUKI_LOG = register("fuyuki_log", new BlockItem(BlockRegistry.FUYUKI_LOG, new Item.Settings()));
+		FUYUKI_WOOD = register("fuyuki_wood", new BlockItem(BlockRegistry.FUYUKI_WOOD, new Item.Settings()));
+		STRIPPED_FUYUKI_LOG = register("stripped_fuyuki_log", new BlockItem(BlockRegistry.STRIPPED_FUYUKI_LOG, new Item.Settings()));
+		STRIPPED_FUYUKI_WOOD = register("stripped_fuyuki_wood", new BlockItem(BlockRegistry.STRIPPED_FUYUKI_WOOD, new Item.Settings()));
+		FUYUKI_LEAVES = register("fuyuki_leaves", new BlockItem(BlockRegistry.FUYUKI_LEAVES, new Item.Settings()));
+		FUYUKI_SAPLING = register("fuyuki_sapling", new BlockItem(BlockRegistry.FUYUKI_SAPLING, new Item.Settings()));
+		FUYUKI_PLANKS = register("fuyuki_planks", new BlockItem(BlockRegistry.FUYUKI_PLANKS, new Item.Settings()));
+		FUYUKI_STAIRS = register("fuyuki_stairs", new BlockItem(BlockRegistry.FUYUKI_STAIRS, new Item.Settings()));
+		FUYUKI_SLAB = register("fuyuki_slab", new BlockItem(BlockRegistry.FUYUKI_SLAB, new Item.Settings()));
+		FUYUKI_FENCE = register("fuyuki_fence", new BlockItem(BlockRegistry.FUYUKI_FENCE, new Item.Settings()));
+		FUYUKI_FENCE_GATE = register("fuyuki_fence_gate", new BlockItem(BlockRegistry.FUYUKI_FENCE_GATE, new Item.Settings()));
+		FUYUKI_DOOR = register("fuyuki_door", new BlockItem(BlockRegistry.FUYUKI_DOOR, new Item.Settings()));
+		FUYUKI_TRAPDOOR = register("fuyuki_trapdoor", new BlockItem(BlockRegistry.FUYUKI_TRAPDOOR, new Item.Settings()));
+		FUYUKI_PRESSURE_PLATE = register("fuyuki_pressure_plate", new BlockItem(BlockRegistry.FUYUKI_PRESSURE_PLATE, new Item.Settings()));
+		FUYUKI_BUTTON = register("fuyuki_button", new BlockItem(BlockRegistry.FUYUKI_BUTTON, new Item.Settings()));
 
 		// miyashita_sakura
-		MIYASHITA_SAKURA_SAPLING = register("miyashita_sakura_sapling", new BlockItem(BlockRegistry.MIYASHITA_SAKURA_SAPLING, new Item.Properties()));
-		MIYASHITA_SAKURA_LOG = register("miyashita_sakura_log", new BlockItem(BlockRegistry.MIYASHITA_SAKURA_LOG, new Item.Properties()));
-		MIYASHITA_SAKURA_WOOD = register("miyashita_sakura_wood", new BlockItem(BlockRegistry.MIYASHITA_SAKURA_WOOD, new Item.Properties()));
-		STRIPPED_MIYASHITA_SAKURA_LOG = register("stripped_miyashita_sakura_log", new BlockItem(BlockRegistry.STRIPPED_MIYASHITA_SAKURA_LOG, new Item.Properties()));
-		STRIPPED_MIYASHITA_SAKURA_WOOD = register("stripped_miyashita_sakura_wood", new BlockItem(BlockRegistry.STRIPPED_MIYASHITA_SAKURA_WOOD, new Item.Properties()));
-		MIYASHITA_SAKURA_LEAVES = register("miyashita_sakura_leaves", new BlockItem(BlockRegistry.MIYASHITA_SAKURA_LEAVES, new Item.Properties()));
-		MIYASHITA_SAKURA_PLANKS = register("miyashita_sakura_planks", new BlockItem(BlockRegistry.MIYASHITA_SAKURA_PLANKS, new Item.Properties()));
-		MIYASHITA_SAKURA_STAIRS = register("miyashita_sakura_stairs", new BlockItem(BlockRegistry.MIYASHITA_SAKURA_STAIRS, new Item.Properties()));
-		MIYASHITA_SAKURA_SLAB = register("miyashita_sakura_slab", new BlockItem(BlockRegistry.MIYASHITA_SAKURA_SLAB, new Item.Properties()));
-		MIYASHITA_SAKURA_FENCE = register("miyashita_sakura_fence", new BlockItem(BlockRegistry.MIYASHITA_SAKURA_FENCE, new Item.Properties()));
-		MIYASHITA_SAKURA_FENCE_GATE = register("miyashita_sakura_fence_gate", new BlockItem(BlockRegistry.MIYASHITA_SAKURA_FENCE_GATE, new Item.Properties()));
-		MIYASHITA_SAKURA_DOOR = register("miyashita_sakura_door", new BlockItem(BlockRegistry.MIYASHITA_SAKURA_DOOR, new Item.Properties()));
-		MIYASHITA_SAKURA_TRAPDOOR = register("miyashita_sakura_trapdoor", new BlockItem(BlockRegistry.MIYASHITA_SAKURA_TRAPDOOR, new Item.Properties()));
-		MIYASHITA_SAKURA_PRESSURE_PLATE = register("miyashita_sakura_pressure_plate", new BlockItem(BlockRegistry.MIYASHITA_SAKURA_PRESSURE_PLATE, new Item.Properties()));
-		MIYASHITA_SAKURA_BUTTON = register("miyashita_sakura_button", new BlockItem(BlockRegistry.MIYASHITA_SAKURA_BUTTON, new Item.Properties()));
+		MIYASHITA_SAKURA_LOG = register("miyashita_sakura_log", new BlockItem(BlockRegistry.MIYASHITA_SAKURA_LOG, new Item.Settings()));
+		MIYASHITA_SAKURA_WOOD = register("miyashita_sakura_wood", new BlockItem(BlockRegistry.MIYASHITA_SAKURA_WOOD, new Item.Settings()));
+		STRIPPED_MIYASHITA_SAKURA_LOG = register("stripped_miyashita_sakura_log", new BlockItem(BlockRegistry.STRIPPED_MIYASHITA_SAKURA_LOG, new Item.Settings()));
+		STRIPPED_MIYASHITA_SAKURA_WOOD = register("stripped_miyashita_sakura_wood", new BlockItem(BlockRegistry.STRIPPED_MIYASHITA_SAKURA_WOOD, new Item.Settings()));
+		MIYASHITA_SAKURA_LEAVES = register("miyashita_sakura_leaves", new BlockItem(BlockRegistry.MIYASHITA_SAKURA_LEAVES, new Item.Settings()));
+		MIYASHITA_SAKURA_SAPLING = register("miyashita_sakura_sapling", new BlockItem(BlockRegistry.MIYASHITA_SAKURA_SAPLING, new Item.Settings()));
+		MIYASHITA_SAKURA_PLANKS = register("miyashita_sakura_planks", new BlockItem(BlockRegistry.MIYASHITA_SAKURA_PLANKS, new Item.Settings()));
+		MIYASHITA_SAKURA_STAIRS = register("miyashita_sakura_stairs", new BlockItem(BlockRegistry.MIYASHITA_SAKURA_STAIRS, new Item.Settings()));
+		MIYASHITA_SAKURA_SLAB = register("miyashita_sakura_slab", new BlockItem(BlockRegistry.MIYASHITA_SAKURA_SLAB, new Item.Settings()));
+		MIYASHITA_SAKURA_FENCE = register("miyashita_sakura_fence", new BlockItem(BlockRegistry.MIYASHITA_SAKURA_FENCE, new Item.Settings()));
+		MIYASHITA_SAKURA_FENCE_GATE = register("miyashita_sakura_fence_gate", new BlockItem(BlockRegistry.MIYASHITA_SAKURA_FENCE_GATE, new Item.Settings()));
+		MIYASHITA_SAKURA_DOOR = register("miyashita_sakura_door", new BlockItem(BlockRegistry.MIYASHITA_SAKURA_DOOR, new Item.Settings()));
+		MIYASHITA_SAKURA_TRAPDOOR = register("miyashita_sakura_trapdoor", new BlockItem(BlockRegistry.MIYASHITA_SAKURA_TRAPDOOR, new Item.Settings()));
+		MIYASHITA_SAKURA_PRESSURE_PLATE = register("miyashita_sakura_pressure_plate", new BlockItem(BlockRegistry.MIYASHITA_SAKURA_PRESSURE_PLATE, new Item.Settings()));
+		MIYASHITA_SAKURA_BUTTON = register("miyashita_sakura_button", new BlockItem(BlockRegistry.MIYASHITA_SAKURA_BUTTON, new Item.Settings()));
 
 		// ashwood
-		ASHWOOD_LOG = register("ashwood_log", new BlockItem(BlockRegistry.ASHWOOD_LOG, new Item.Properties()));
-		ASHWOOD_WOOD = register("ashwood_wood", new BlockItem(BlockRegistry.ASHWOOD_WOOD, new Item.Properties()));
-		STRIPPED_ASHWOOD_LOG = register("stripped_ashwood_log", new BlockItem(BlockRegistry.STRIPPED_ASHWOOD_LOG, new Item.Properties()));
-		STRIPPED_ASHWOOD_WOOD = register("stripped_ashwood_wood", new BlockItem(BlockRegistry.STRIPPED_ASHWOOD_WOOD, new Item.Properties()));
-		ASHWOOD_LEAVES = register("ashwood_leaves", new BlockItem(BlockRegistry.ASHWOOD_LEAVES, new Item.Properties()));
-		ASHWOOD_PLANKS = register("ashwood_planks", new BlockItem(BlockRegistry.ASHWOOD_PLANKS, new Item.Properties()));
-		ASHWOOD_STAIRS = register("ashwood_stairs", new BlockItem(BlockRegistry.ASHWOOD_STAIRS, new Item.Properties()));
-		ASHWOOD_SLAB = register("ashwood_slab", new BlockItem(BlockRegistry.ASHWOOD_SLAB, new Item.Properties()));
-		ASHWOOD_FENCE = register("ashwood_fence", new BlockItem(BlockRegistry.ASHWOOD_FENCE, new Item.Properties()));
-		ASHWOOD_FENCE_GATE = register("ashwood_fence_gate", new BlockItem(BlockRegistry.ASHWOOD_FENCE_GATE, new Item.Properties()));
-		ASHWOOD_DOOR = register("ashwood_door", new BlockItem(BlockRegistry.ASHWOOD_DOOR, new Item.Properties()));
-		ASHWOOD_TRAPDOOR = register("ashwood_trapdoor", new BlockItem(BlockRegistry.ASHWOOD_TRAPDOOR, new Item.Properties()));
-		ASHWOOD_PRESSURE_PLATE = register("ashwood_pressure_plate", new BlockItem(BlockRegistry.ASHWOOD_PRESSURE_PLATE, new Item.Properties()));
-		ASHWOOD_BUTTON = register("ashwood_button", new BlockItem(BlockRegistry.ASHWOOD_BUTTON, new Item.Properties()));
+		ASHWOOD_LOG = register("ashwood_log", new BlockItem(BlockRegistry.ASHWOOD_LOG, new Item.Settings()));
+		ASHWOOD_WOOD = register("ashwood_wood", new BlockItem(BlockRegistry.ASHWOOD_WOOD, new Item.Settings()));
+		STRIPPED_ASHWOOD_LOG = register("stripped_ashwood_log", new BlockItem(BlockRegistry.STRIPPED_ASHWOOD_LOG, new Item.Settings()));
+		STRIPPED_ASHWOOD_WOOD = register("stripped_ashwood_wood", new BlockItem(BlockRegistry.STRIPPED_ASHWOOD_WOOD, new Item.Settings()));
+		ASHWOOD_LEAVES = register("ashwood_leaves", new BlockItem(BlockRegistry.ASHWOOD_LEAVES, new Item.Settings()));
+		ASHWOOD_SAPLING = register("ashwood_sapling", new BlockItem(BlockRegistry.ASHWOOD_SAPLING, new Item.Settings()));
+		ASHWOOD_PLANKS = register("ashwood_planks", new BlockItem(BlockRegistry.ASHWOOD_PLANKS, new Item.Settings()));
+		ASHWOOD_STAIRS = register("ashwood_stairs", new BlockItem(BlockRegistry.ASHWOOD_STAIRS, new Item.Settings()));
+		ASHWOOD_SLAB = register("ashwood_slab", new BlockItem(BlockRegistry.ASHWOOD_SLAB, new Item.Settings()));
+		ASHWOOD_FENCE = register("ashwood_fence", new BlockItem(BlockRegistry.ASHWOOD_FENCE, new Item.Settings()));
+		ASHWOOD_FENCE_GATE = register("ashwood_fence_gate", new BlockItem(BlockRegistry.ASHWOOD_FENCE_GATE, new Item.Settings()));
+		ASHWOOD_DOOR = register("ashwood_door", new BlockItem(BlockRegistry.ASHWOOD_DOOR, new Item.Settings()));
+		ASHWOOD_TRAPDOOR = register("ashwood_trapdoor", new BlockItem(BlockRegistry.ASHWOOD_TRAPDOOR, new Item.Settings()));
+		ASHWOOD_PRESSURE_PLATE = register("ashwood_pressure_plate", new BlockItem(BlockRegistry.ASHWOOD_PRESSURE_PLATE, new Item.Settings()));
+		ASHWOOD_BUTTON = register("ashwood_button", new BlockItem(BlockRegistry.ASHWOOD_BUTTON, new Item.Settings()));
 
 		// fucking piece of shit I hate you
-		LABYRINTH_STONE = register("labyrinth_stone", new BlockItem(BlockRegistry.LABYRINTH_STONE, new Item.Properties()));
-		COBBLED_LABYRINTH_STONE = register("cobbled_labyrinth_stone", new BlockItem(BlockRegistry.COBBLED_LABYRINTH_STONE, new Item.Properties()));
-		COBBLED_LABYRINTH_STONE_STAIRS = register("cobbled_labyrinth_stone_stairs", new BlockItem(BlockRegistry.COBBLED_LABYRINTH_STONE_STAIRS, new Item.Properties()));
-		COBBLED_LABYRINTH_STONE_SLAB = register("cobbled_labyrinth_stone_slab", new BlockItem(BlockRegistry.COBBLED_LABYRINTH_STONE_SLAB, new Item.Properties()));
-		POLISHED_LABYRINTH_STONE = register("polished_labyrinth_stone", new BlockItem(BlockRegistry.POLISHED_LABYRINTH_STONE, new Item.Properties()));
-		POLISHED_LABYRINTH_STONE_STAIRS = register("polished_labyrinth_stone_stairs", new BlockItem(BlockRegistry.POLISHED_LABYRINTH_STONE_STAIRS, new Item.Properties()));
-		POLISHED_LABYRINTH_STONE_SLAB = register("polished_labyrinth_stone_slab", new BlockItem(BlockRegistry.POLISHED_LABYRINTH_STONE_SLAB, new Item.Properties()));
-		POLISHED_LABYRINTH_STONE_BRICKS = register("polished_labyrinth_stone_bricks", new BlockItem(BlockRegistry.POLISHED_LABYRINTH_STONE_BRICKS, new Item.Properties()));
-		POLISHED_LABYRINTH_STONE_BRICK_STAIRS = register("polished_labyrinth_stone_brick_stairs", new BlockItem(BlockRegistry.POLISHED_LABYRINTH_STONE_BRICK_STAIRS, new Item.Properties()));
-		POLISHED_LABYRINTH_STONE_BRICK_SLAB = register("polished_labyrinth_stone_brick_slab", new BlockItem(BlockRegistry.POLISHED_LABYRINTH_STONE_BRICK_SLAB, new Item.Properties()));
-		POLISHED_LABYRINTH_STONE_TILES = register("polished_labyrinth_stone_tiles", new BlockItem(BlockRegistry.POLISHED_LABYRINTH_STONE_TILES, new Item.Properties()));
-		POLISHED_LABYRINTH_STONE_TILE_STAIRS = register("polished_labyrinth_stone_tile_stairs", new BlockItem(BlockRegistry.POLISHED_LABYRINTH_STONE_TILE_STAIRS, new Item.Properties()));
-		POLISHED_LABYRINTH_STONE_TILE_SLAB = register("polished_labyrinth_stone_tile_slab", new BlockItem(BlockRegistry.POLISHED_LABYRINTH_STONE_TILE_SLAB, new Item.Properties()));
-		CHISELED_LABYRINTH_STONE = register("chiseled_labyrinth_stone", new BlockItem(BlockRegistry.CHISELED_LABYRINTH_STONE, new Item.Properties()));
-		CHISELED_LABYRINTH_STONE_STAIRS = register("chiseled_labyrinth_stone_stairs", new BlockItem(BlockRegistry.CHISELED_LABYRINTH_STONE_STAIRS, new Item.Properties()));
-		CHISELED_LABYRINTH_STONE_SLAB = register("chiseled_labyrinth_stone_slab", new BlockItem(BlockRegistry.CHISELED_LABYRINTH_STONE_SLAB, new Item.Properties()));
+		LABYRINTH_STONE = register("labyrinth_stone", new BlockItem(BlockRegistry.LABYRINTH_STONE, new Item.Settings()));
+		COBBLED_LABYRINTH_STONE = register("cobbled_labyrinth_stone", new BlockItem(BlockRegistry.COBBLED_LABYRINTH_STONE, new Item.Settings()));
+		COBBLED_LABYRINTH_STONE_STAIRS = register("cobbled_labyrinth_stone_stairs", new BlockItem(BlockRegistry.COBBLED_LABYRINTH_STONE_STAIRS, new Item.Settings()));
+		COBBLED_LABYRINTH_STONE_SLAB = register("cobbled_labyrinth_stone_slab", new BlockItem(BlockRegistry.COBBLED_LABYRINTH_STONE_SLAB, new Item.Settings()));
+		POLISHED_LABYRINTH_STONE = register("polished_labyrinth_stone", new BlockItem(BlockRegistry.POLISHED_LABYRINTH_STONE, new Item.Settings()));
+		POLISHED_LABYRINTH_STONE_STAIRS = register("polished_labyrinth_stone_stairs", new BlockItem(BlockRegistry.POLISHED_LABYRINTH_STONE_STAIRS, new Item.Settings()));
+		POLISHED_LABYRINTH_STONE_SLAB = register("polished_labyrinth_stone_slab", new BlockItem(BlockRegistry.POLISHED_LABYRINTH_STONE_SLAB, new Item.Settings()));
+		POLISHED_LABYRINTH_STONE_BRICKS = register("polished_labyrinth_stone_bricks", new BlockItem(BlockRegistry.POLISHED_LABYRINTH_STONE_BRICKS, new Item.Settings()));
+		POLISHED_LABYRINTH_STONE_BRICK_STAIRS = register("polished_labyrinth_stone_brick_stairs", new BlockItem(BlockRegistry.POLISHED_LABYRINTH_STONE_BRICK_STAIRS, new Item.Settings()));
+		POLISHED_LABYRINTH_STONE_BRICK_SLAB = register("polished_labyrinth_stone_brick_slab", new BlockItem(BlockRegistry.POLISHED_LABYRINTH_STONE_BRICK_SLAB, new Item.Settings()));
+		POLISHED_LABYRINTH_STONE_TILES = register("polished_labyrinth_stone_tiles", new BlockItem(BlockRegistry.POLISHED_LABYRINTH_STONE_TILES, new Item.Settings()));
+		POLISHED_LABYRINTH_STONE_TILE_STAIRS = register("polished_labyrinth_stone_tile_stairs", new BlockItem(BlockRegistry.POLISHED_LABYRINTH_STONE_TILE_STAIRS, new Item.Settings()));
+		POLISHED_LABYRINTH_STONE_TILE_SLAB = register("polished_labyrinth_stone_tile_slab", new BlockItem(BlockRegistry.POLISHED_LABYRINTH_STONE_TILE_SLAB, new Item.Settings()));
+		CHISELED_LABYRINTH_STONE = register("chiseled_labyrinth_stone", new BlockItem(BlockRegistry.CHISELED_LABYRINTH_STONE, new Item.Settings()));
+		CHISELED_LABYRINTH_STONE_STAIRS = register("chiseled_labyrinth_stone_stairs", new BlockItem(BlockRegistry.CHISELED_LABYRINTH_STONE_STAIRS, new Item.Settings()));
+		CHISELED_LABYRINTH_STONE_SLAB = register("chiseled_labyrinth_stone_slab", new BlockItem(BlockRegistry.CHISELED_LABYRINTH_STONE_SLAB, new Item.Settings()));
 	}
 
 	private static Item register(String registryName, Item item) {
-		return Registry.register(BuiltInRegistries.ITEM, new ResourceLocation(WelcomeKitajima.MODID, registryName), item);
+		return Registry.register(Registries.ITEM, new Identifier(WelcomeKitajima.MODID, registryName), item);
 	}
 }

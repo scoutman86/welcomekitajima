@@ -5,24 +5,29 @@ import io.github.xrickastley.sevenelements.element.Element;
 import io.github.xrickastley.sevenelements.element.ElementalApplication;
 import io.github.xrickastley.sevenelements.element.ElementalApplications;
 import io.github.xrickastley.sevenelements.element.InternalCooldownContext;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.*;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.animal.allay.Allay;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.pathfinder.Path;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.ai.goal.ActiveTargetGoal;
+import net.minecraft.entity.ai.goal.FlyGoal;
+import net.minecraft.entity.ai.goal.Goal;
+import net.minecraft.entity.ai.goal.LookAroundGoal;
+import net.minecraft.entity.ai.goal.LookAtEntityGoal;
+import net.minecraft.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.entity.ai.goal.SwimGoal;
+import net.minecraft.entity.ai.pathing.Path;
+import net.minecraft.entity.attribute.DefaultAttributeContainer;
+import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.entity.passive.AllayEntity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.ActionResult;
+import net.minecraft.util.Hand;
+import net.minecraft.world.World;
 
-public class ElementalSpirit extends Allay {
+public class ElementalSpirit extends AllayEntity {
     private final Element element;
 
-    public ElementalSpirit(EntityType<? extends Allay> entityType, Level level, Element element) {
+    public ElementalSpirit(EntityType<? extends AllayEntity> entityType, World level, Element element) {
         super(entityType, level);
         this.element = element;
     }
@@ -39,7 +44,7 @@ public class ElementalSpirit extends Allay {
         }
 
         @Override
-        public boolean canUse() {
+        public boolean canStart() {
             return this.elementalSpirit != null;
         }
 
@@ -124,8 +129,8 @@ public class ElementalSpirit extends Allay {
      */
 
     @Override
-    public InteractionResult mobInteract(Player player, InteractionHand hand) {
-        return InteractionResult.PASS;
+    public ActionResult interactMob(PlayerEntity player, Hand hand) {
+        return ActionResult.PASS;
     }
 
     @Override
@@ -134,7 +139,7 @@ public class ElementalSpirit extends Allay {
     }
 
     @Override
-    public boolean canHoldItem(ItemStack stack) {
+    public boolean canPickupItem(ItemStack stack) {
         return false;
     }
 
@@ -146,7 +151,7 @@ public class ElementalSpirit extends Allay {
         }
 
         @Override
-        public boolean canUse() {
+        public boolean canStart() {
             LivingEntity target = this.elementalSpirit.getTarget();
             return target != null && !target.isAlive();
         }
@@ -154,28 +159,28 @@ public class ElementalSpirit extends Allay {
         @Override
         public void start() {
             this.elementalSpirit.setTarget(null);
-            this.elementalSpirit.getNavigation().moveTo((Path) null, 0);
+            this.elementalSpirit.getNavigation().startMovingAlong((Path) null, 0);
         }
     }
 
     @Override
-    protected void registerGoals() {
-        this.goalSelector.addGoal(0, new ElementalAuraApplicationGoal(this));
-        this.goalSelector.addGoal(1, new FloatGoal(this));
+    protected void initGoals() {
+        this.goalSelector.add(0, new ElementalAuraApplicationGoal(this));
+        this.goalSelector.add(1, new SwimGoal(this));
         // this.goalSelector.addGoal(2, new ElementalSpiritChargeAttackGoal());
-        this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.2D, false));
-        this.goalSelector.addGoal(3, new WaterAvoidingRandomFlyingGoal(this, 1.0D));
-        this.goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 8.0F));
-        this.goalSelector.addGoal(5, new RandomLookAroundGoal(this));
+        this.goalSelector.add(2, new MeleeAttackGoal(this, 1.2D, false));
+        this.goalSelector.add(3, new FlyGoal(this, 1.0D));
+        this.goalSelector.add(4, new LookAtEntityGoal(this, PlayerEntity.class, 8.0F));
+        this.goalSelector.add(5, new LookAroundGoal(this));
 
-        this.targetSelector.addGoal(0, new ElementalSpirit.ResetTargetGoal(this));
-        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true));
+        this.targetSelector.add(0, new ElementalSpirit.ResetTargetGoal(this));
+        this.targetSelector.add(1, new ActiveTargetGoal<>(this, PlayerEntity.class, true));
     }
 
-    public static AttributeSupplier.Builder createAttributes() {
-        return Allay.createAttributes()
-                .add(Attributes.MAX_HEALTH, 10.0D)
-                .add(Attributes.MOVEMENT_SPEED, 0.2D)
-                .add(Attributes.ATTACK_DAMAGE, 2.0D);
+    public static DefaultAttributeContainer.Builder createAllayAttributes() {
+        return AllayEntity.createAllayAttributes()
+                .add(EntityAttributes.GENERIC_MAX_HEALTH, 10.0D)
+                .add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.2D)
+                .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 2.0D);
     }
 }

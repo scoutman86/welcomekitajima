@@ -2,68 +2,87 @@ package net.coutman.welcomekitajima.entity;
 
 import net.coutman.welcomekitajima.WelcomeKitajima;
 import net.coutman.welcomekitajima.item.*;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.syncher.*;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.entity.EntityData;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.EquipmentSlot;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.SpawnReason;
+import net.minecraft.entity.ai.RangedAttackMob;
+import net.minecraft.entity.ai.goal.Goal;
+import net.minecraft.entity.ai.goal.LongDoorInteractGoal;
+import net.minecraft.entity.ai.goal.LookAroundGoal;
+import net.minecraft.entity.ai.goal.LookAtEntityGoal;
+import net.minecraft.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.entity.ai.goal.ProjectileAttackGoal;
+import net.minecraft.entity.ai.goal.RevengeGoal;
+import net.minecraft.entity.ai.goal.WanderAroundFarGoal;
+import net.minecraft.entity.ai.pathing.Path;
+import net.minecraft.entity.attribute.DefaultAttributeContainer;
+import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.entity.data.DataTracker;
+import net.minecraft.entity.data.TrackedData;
+import net.minecraft.entity.data.TrackedDataHandlerRegistry;
+import net.minecraft.entity.mob.HostileEntity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.projectile.PersistentProjectileEntity;
+import net.minecraft.entity.projectile.ProjectileUtil;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.network.listener.*;
+import net.minecraft.sound.SoundEvents;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.random.Random;
+import net.minecraft.world.LocalDifficulty;
+import net.minecraft.world.ServerWorldAccess;
+import net.minecraft.world.World;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.ai.attributes.*;
-import net.minecraft.world.entity.ai.goal.*;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.monster.*;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.AbstractArrow;
-import net.minecraft.world.entity.projectile.ProjectileUtil;
-import net.minecraft.world.item.*;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.DifficultyInstance;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.SpawnGroupData;
-import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.pathfinder.Path;
+import net.minecraft.entity.ai.*;
+import net.minecraft.entity.ai.goal.*;
+import net.minecraft.entity.mob.*;
+import net.minecraft.item.*;
 import org.jetbrains.annotations.Nullable;
-import net.minecraft.util.RandomSource;
-
 import java.util.Objects;
 
-public class ACCGrunt extends Monster implements RangedAttackMob {
-    private final RangedAttackGoal bowAttackGoal = new RangedAttackGoal(this, 1.0D, 60, 15.0F);
+public class ACCGrunt extends HostileEntity implements RangedAttackMob {
+    private final ProjectileAttackGoal bowAttackGoal = new ProjectileAttackGoal(this, 1.0D, 60, 15.0F);
     private final MeleeAttackGoal meleeAttackGoal = new MeleeAttackGoal(this, 1.2D, false);
 
-    private static final EntityDataAccessor<String> DATA_ID_TYPE_VARIANT =
-            SynchedEntityData.defineId(ACCGrunt.class, EntityDataSerializers.STRING);
+    private static final TrackedData<String> DATA_ID_TYPE_VARIANT =
+            DataTracker.registerData(ACCGrunt.class, TrackedDataHandlerRegistry.STRING);
 
-    public ACCGrunt(EntityType<? extends Monster> entityType, Level level) {
+    public ACCGrunt(EntityType<? extends HostileEntity> entityType, World level) {
         super(entityType, level);
     }
 
     @Override
-    public boolean isAggressive() {
-        return this.isBow() || super.isAggressive();
+    public boolean isAttacking() {
+        return this.isBow() || super.isAttacking();
     }
 
     public boolean isBow() {
-        return this.getMainHandItem().getItem() instanceof net.minecraft.world.item.BowItem;
+        return this.getMainHandStack().getItem() instanceof net.minecraft.item.BowItem;
     }
 
     @Override
-    public void setItemSlot(EquipmentSlot slot, ItemStack stack) {
-        super.setItemSlot(slot, stack);
-        if (!this.level().isClientSide && slot == EquipmentSlot.MAINHAND) {
+    public void equipStack(EquipmentSlot slot, ItemStack stack) {
+        super.equipStack(slot, stack);
+        if (!this.getWorld().isClient && slot == EquipmentSlot.MAINHAND) {
             this.reassessWeaponGoal();
         }
     }
 
     public void reassessWeaponGoal() {
-        if (!this.level().isClientSide) {
-            this.goalSelector.removeGoal(this.meleeAttackGoal);
-            this.goalSelector.removeGoal(this.bowAttackGoal);
+        if (!this.getWorld().isClient) {
+            this.goalSelector.remove(this.meleeAttackGoal);
+            this.goalSelector.remove(this.bowAttackGoal);
 
-            ItemStack itemstack = this.getMainHandItem();
+            ItemStack itemstack = this.getMainHandStack();
             if (this.isBow()) {
-                this.goalSelector.addGoal(1, this.bowAttackGoal);
+                this.goalSelector.add(1, this.bowAttackGoal);
             } else {
-                this.goalSelector.addGoal(1, this.meleeAttackGoal);
+                this.goalSelector.add(1, this.meleeAttackGoal);
             }
         }
     }
@@ -76,7 +95,7 @@ public class ACCGrunt extends Monster implements RangedAttackMob {
         }
 
         @Override
-        public boolean canUse() {
+        public boolean canStart() {
             LivingEntity target = this.grunt.getTarget();
             return target != null && !target.isAlive();
         }
@@ -84,71 +103,71 @@ public class ACCGrunt extends Monster implements RangedAttackMob {
         @Override
         public void start() {
             this.grunt.setTarget(null);
-            this.grunt.getNavigation().moveTo((Path) null, 0);
+            this.grunt.getNavigation().startMovingAlong((Path) null, 0);
         }
     }
 
     @Override
-    protected void registerGoals() {
-        this.goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 1.0D));
-        this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 8.0F));
-        this.goalSelector.addGoal(4, new OpenDoorGoal(this, true));
-        this.goalSelector.addGoal(5, new RandomLookAroundGoal(this));
-        this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 1));
+    protected void initGoals() {
+        this.goalSelector.add(2, new WanderAroundFarGoal(this, 1.0D));
+        this.goalSelector.add(3, new LookAtEntityGoal(this, PlayerEntity.class, 8.0F));
+        this.goalSelector.add(4, new LongDoorInteractGoal(this, true));
+        this.goalSelector.add(5, new LookAroundGoal(this));
+        this.goalSelector.add(6, new WanderAroundFarGoal(this, 1));
 
-        this.targetSelector.addGoal(0, new ResetTargetGoal(this));
-        this.targetSelector.addGoal(1, new HurtByTargetGoal(this, ACCGrunt.class).setAlertOthers());
+        this.targetSelector.add(0, new ResetTargetGoal(this));
+        this.targetSelector.add(1, new RevengeGoal(this, ACCGrunt.class).setGroupRevenge());
     }
 
-    public static AttributeSupplier.Builder createAttributes() {
-        return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 20.0D)
-                .add(Attributes.MOVEMENT_SPEED, 0.25D)
-                .add(Attributes.ATTACK_DAMAGE, 3.0D);
-    }
-
-    @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        this.entityData.define(DATA_ID_TYPE_VARIANT, "pyro");
+    public static DefaultAttributeContainer.Builder createAttributes() {
+        return HostileEntity.createHostileAttributes()
+                .add(EntityAttributes.GENERIC_MAX_HEALTH, 20.0D)
+                .add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.25D)
+                .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 3.0D);
     }
 
     @Override
-    public void performRangedAttack(LivingEntity target, float pullProgress) {
-        AbstractArrow arrow = ProjectileUtil.getMobArrow(this, new ItemStack(Items.ARROW), pullProgress);
+    protected void initDataTracker() {
+        super.initDataTracker();
+        this.dataTracker.startTracking(DATA_ID_TYPE_VARIANT, "pyro");
+    }
+
+    @Override
+    public void attack(LivingEntity target, float pullProgress) {
+        PersistentProjectileEntity arrow = ProjectileUtil.createArrowProjectile(this, new ItemStack(Items.ARROW), pullProgress);
 
         double d0 = target.getX() - this.getX();
-        double d1 = target.getY(0.3333333333333333D) - arrow.getY();
+        double d1 = target.getBodyY(0.3333333333333333D) - arrow.getY();
         double d2 = target.getZ() - this.getZ();
         double d3 = Math.sqrt(d0 * d0 + d2 * d2);
 
-        arrow.shoot(d0, d1 + d3 * 0.20000000298023224D, d2, 1.6F, (float)(14 - this.level().getDifficulty().getId() * 4));
+        arrow.setVelocity(d0, d1 + d3 * 0.20000000298023224D, d2, 1.6F, (float)(14 - this.getWorld().getDifficulty().getId() * 4));
 
-        this.playSound(SoundEvents.SKELETON_SHOOT, 1.0F, 1.0F / (this.getRandom().nextFloat() * 0.4F + 0.8F));
+        this.playSound(SoundEvents.ENTITY_SKELETON_SHOOT, 1.0F, 1.0F / (this.getRandom().nextFloat() * 0.4F + 0.8F));
 
-        this.level().addFreshEntity(arrow);
+        this.getWorld().spawnEntity(arrow);
     }
 
     public ElementalVariance getVariant() {
-        return ElementalVariance.byId(this.entityData.get(DATA_ID_TYPE_VARIANT));
+        return ElementalVariance.byId(this.dataTracker.get(DATA_ID_TYPE_VARIANT));
     }
 
     public void setVariant(ElementalVariance variant) {
-        this.entityData.set(DATA_ID_TYPE_VARIANT, variant.getId());
+        this.dataTracker.set(DATA_ID_TYPE_VARIANT, variant.getId());
     }
 
-    protected ResourceLocation getDefaultLootTableResourceLocation() {
-        return new ResourceLocation(WelcomeKitajima.MODID, "entities/acc_grunt");
+    protected Identifier getDefaultLootTableResourceLocation() {
+        return new Identifier(WelcomeKitajima.MODID, "entities/acc_grunt");
     }
 
     @Nullable
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty,
-                                        MobSpawnType spawnType, @Nullable SpawnGroupData spawnGroupData,
-                                        @Nullable CompoundTag powerTag) {
+    public EntityData initialize(ServerWorldAccess level, LocalDifficulty difficulty,
+                                        SpawnReason spawnType, @Nullable EntityData spawnGroupData,
+                                        @Nullable NbtCompound powerTag) {
 
-        SpawnGroupData data = super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData, powerTag);
-        RandomSource random = level.getRandom();
+        EntityData data = super.initialize(level, difficulty, spawnType, spawnGroupData, powerTag);
+        Random random = level.getRandom();
 
         Item[] randomWeapons = {
                 SwordWeapon.SWORD_REGISTRY.get("silver_blade"),
@@ -159,11 +178,11 @@ public class ACCGrunt extends Monster implements RangedAttackMob {
 
         Item selectedItem = randomWeapons[this.getRandom().nextInt(randomWeapons.length)];
 
-        this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Objects.requireNonNullElse(selectedItem, Items.IRON_AXE)));
+        this.equipStack(EquipmentSlot.MAINHAND, new ItemStack(Objects.requireNonNullElse(selectedItem, Items.IRON_AXE)));
 
-        this.setDropChance(EquipmentSlot.MAINHAND, 0.0F);
+        this.setEquipmentDropChance(EquipmentSlot.MAINHAND, 0.0F);
 
-        if (spawnType == MobSpawnType.NATURAL || spawnType == MobSpawnType.SPAWNER || spawnType == MobSpawnType.SPAWN_EGG || spawnType == MobSpawnType.COMMAND) {
+        if (spawnType == SpawnReason.NATURAL || spawnType == SpawnReason.SPAWNER || spawnType == SpawnReason.SPAWN_EGG || spawnType == SpawnReason.COMMAND) {
             ElementalVariance randomVariant = ElementalVariance.values()[random.nextInt(ElementalVariance.values().length)];
             this.setVariant(randomVariant);
         }
@@ -174,14 +193,14 @@ public class ACCGrunt extends Monster implements RangedAttackMob {
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compound) {
-        super.addAdditionalSaveData(compound);
+    public void writeCustomDataToNbt(NbtCompound compound) {
+        super.writeCustomDataToNbt(compound);
         compound.putString("Variant", this.getVariant().getId());
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compound) {
-        super.readAdditionalSaveData(compound);
+    public void readCustomDataFromNbt(NbtCompound compound) {
+        super.readCustomDataFromNbt(compound);
         this.setVariant(ElementalVariance.byId(compound.getString("Variant")));
     }
 }

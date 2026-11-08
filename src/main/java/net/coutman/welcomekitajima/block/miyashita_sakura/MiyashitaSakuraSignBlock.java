@@ -5,50 +5,48 @@ import net.coutman.welcomekitajima.init.CreativeTabRegistry;
 import net.coutman.welcomekitajima.init.WoodRegistry;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
-import net.minecraft.client.renderer.blockentity.SignRenderer;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.SignItem;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.StandingSignBlock;
-import net.minecraft.world.level.block.WallSignBlock;
-import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.entity.SignBlockEntity;
-import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
-import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraft.block.AbstractBlock.Settings;
+import net.minecraft.block.Block;
+import net.minecraft.block.SignBlock;
+import net.minecraft.block.WallSignBlock;
+import net.minecraft.block.entity.BlockEntityType;
+import net.minecraft.block.entity.SignBlockEntity;
+import net.minecraft.block.enums.Instrument;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemGroups;
+import net.minecraft.item.SignItem;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+import net.minecraft.sound.BlockSoundGroup;
+import net.minecraft.util.Identifier;
 
 public class MiyashitaSakuraSignBlock {
     private static final String WOOD = "miyashita_sakura";
 
-    public static Properties PROPERTIES = Properties.of()
-            .instrument(NoteBlockInstrument.BASS)
-            .sound(SoundType.WOOD)
+    public static Settings PROPERTIES = Settings.create()
+            .instrument(Instrument.BASS)
+            .sounds(BlockSoundGroup.WOOD)
             .strength(1.0f)
-            .noCollission();
+            .noCollision();
 
-    public static Block MIYASHITA_SAKURA_SIGN = new StandingSignBlock(PROPERTIES, WoodRegistry.MIYASHITA_SAKURA_WOOD_TYPE);
+    public static Block MIYASHITA_SAKURA_SIGN = new SignBlock(PROPERTIES, WoodRegistry.MIYASHITA_SAKURA_WOOD_TYPE);
     public static Block MIYASHITA_SAKURA_WALL_SIGN = new WallSignBlock(PROPERTIES, WoodRegistry.MIYASHITA_SAKURA_WOOD_TYPE);
 
     public static BlockEntityType<SignBlockEntity> MIYASHITA_SAKURA_SIGN_BLOCK_ENTITY = Registry.register(
-            BuiltInRegistries.BLOCK_ENTITY_TYPE,
-            new ResourceLocation(WelcomeKitajima.MODID, "miyashita_sakura_sign_entity"),
+            Registries.BLOCK_ENTITY_TYPE,
+            new Identifier(WelcomeKitajima.MODID, "miyashita_sakura_sign_entity"),
             FabricBlockEntityTypeBuilder.create(SignBlockEntity::new, MIYASHITA_SAKURA_SIGN, MIYASHITA_SAKURA_WALL_SIGN).build(null)
     );
 
     private static void registerSign(String woodName, Block standingSign, Block wallSign) {
-        Registry.register(BuiltInRegistries.BLOCK, new ResourceLocation(WelcomeKitajima.MODID, woodName + "_sign"), standingSign);
-        Registry.register(BuiltInRegistries.BLOCK, new ResourceLocation(WelcomeKitajima.MODID, woodName + "_wall_sign"), wallSign);
+        Registry.register(Registries.BLOCK, new Identifier(WelcomeKitajima.MODID, woodName + "_sign"), standingSign);
+        Registry.register(Registries.BLOCK, new Identifier(WelcomeKitajima.MODID, woodName + "_wall_sign"), wallSign);
 
-        Item item = Registry.register(BuiltInRegistries.ITEM, new ResourceLocation(WelcomeKitajima.MODID, woodName + "_sign"),
-                new SignItem(new Item.Properties().stacksTo(16), standingSign, wallSign));
+        Item item = Registry.register(Registries.ITEM, new Identifier(WelcomeKitajima.MODID, woodName + "_sign"),
+                new SignItem(new Item.Settings().maxCount(16), standingSign, wallSign));
 
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(content -> content.accept(item));
-        ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.accept(item));
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL).register(content -> content.add(item));
+        ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.add(item));
     }
 
     public static void register() {

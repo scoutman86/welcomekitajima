@@ -10,45 +10,41 @@ import io.github.xrickastley.sevenelements.component.ElementalInfusionComponent;
 import net.coutman.welcomekitajima.WelcomeKitajima;
 import net.coutman.welcomekitajima.enchantment.FanfareEnchantment;
 import net.coutman.welcomekitajima.init.EntityRegistry;
-
-import net.minecraft.core.particles.DustParticleOptions;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.entity.projectile.ProjectileUtil;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.world.phys.HitResult;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.enchantment.EnchantmentHelper;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.entity.data.DataTracker;
+import net.minecraft.entity.data.TrackedData;
+import net.minecraft.entity.data.TrackedDataHandlerRegistry;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.projectile.ProjectileEntity;
+import net.minecraft.entity.projectile.ProjectileUtil;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.network.listener.ClientPlayPacketListener;
+import net.minecraft.network.packet.Packet;
+import net.minecraft.network.packet.s2c.play.EntitySpawnS2CPacket;
+import net.minecraft.particle.DustParticleEffect;
+import net.minecraft.particle.ParticleEffect;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.util.hit.EntityHitResult;
+import net.minecraft.util.hit.HitResult;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 import java.util.Optional;
 
 import org.joml.Vector3f;
 
-public class CatalystProjectile extends Projectile implements InfusableProjectile {
-    private static final EntityDataAccessor<ItemStack> DATA_ITEM_STACK =
-            SynchedEntityData.defineId(CatalystProjectile.class, EntityDataSerializers.ITEM_STACK);
+public class CatalystProjectile extends ProjectileEntity implements InfusableProjectile {
+    private static final TrackedData<ItemStack> DATA_ITEM_STACK =
+            DataTracker.registerData(CatalystProjectile.class, TrackedDataHandlerRegistry.ITEM_STACK);
 
     private int maxBeamAge = 20;
 
-    private ParticleOptions getElementalParticle() {
+    private ParticleEffect getElementalParticle() {
         Vector3f color = switch (this.getInfusedElementId()) {
             case "pyro"    -> new Vector3f(0.93f, 0.62f, 0.22f);
             case "hydro"   -> new Vector3f(0.39f, 0.79f, 0.96f);
@@ -59,14 +55,14 @@ public class CatalystProjectile extends Projectile implements InfusableProjectil
             case "geo"     -> new Vector3f(0.97f, 0.81f, 0.47f);
             default        -> new Vector3f(1.0F, 1.0F, 1.0F);
         };
-        return new DustParticleOptions(color, 1.0F);
+        return new DustParticleEffect(color, 1.0F);
     }
 
     private void spawnDeathParticles() {
-        if (this.level() instanceof ServerLevel serverLevel) {
-            ParticleOptions particle = this.getElementalParticle();
+        if (this.getWorld() instanceof ServerWorld serverLevel) {
+            ParticleEffect particle = this.getElementalParticle();
 
-            serverLevel.sendParticles(
+            serverLevel.spawnParticles(
                     particle,
                     this.getX(),
                     this.getY() + 0.2,
@@ -78,32 +74,32 @@ public class CatalystProjectile extends Projectile implements InfusableProjectil
         }
     }
 
-    public CatalystProjectile(EntityType<? extends CatalystProjectile> entityType, Level level) {
+    public CatalystProjectile(EntityType<? extends CatalystProjectile> entityType, World level) {
         super(entityType, level);
-        this.noPhysics = false;
+        this.noClip = false;
     }
 
-    public CatalystProjectile(Level level, LivingEntity owner) {
+    public CatalystProjectile(World level, LivingEntity owner) {
         this(EntityRegistry.CATALYST_PROJECTILE, level);
         this.setOwner(owner);
-        this.setPos(owner.getX(), owner.getEyeY() - 0.4D, owner.getZ());
+        this.setPosition(owner.getX(), owner.getEyeY() - 0.4D, owner.getZ());
     }
 
     @Override
-    protected void defineSynchedData() {
-        this.entityData.define(DATA_ITEM_STACK, ItemStack.EMPTY);
+    protected void initDataTracker() {
+        this.dataTracker.startTracking(DATA_ITEM_STACK, ItemStack.EMPTY);
     }
 
     public ItemStack getItemStack() {
-        return this.entityData.get(DATA_ITEM_STACK);
+        return this.dataTracker.get(DATA_ITEM_STACK);
     }
 
     public void setItemStack(ItemStack stack) {
-        this.entityData.set(DATA_ITEM_STACK, stack.copy());
+        this.dataTracker.set(DATA_ITEM_STACK, stack.copy());
     }
 
     @Override
-    public boolean isNoGravity() {
+    public boolean hasNoGravity() {
         return true;
     }
 
@@ -111,8 +107,8 @@ public class CatalystProjectile extends Projectile implements InfusableProjectil
     public void tick() {
         super.tick();
 
-        if (this.level().isClientSide) {
-            this.level().addParticle(
+        if (this.getWorld().isClient) {
+            this.getWorld().addParticle(
                     this.getElementalParticle(),
                     this.getX(),
                     this.getY() + 0.2,
@@ -121,54 +117,54 @@ public class CatalystProjectile extends Projectile implements InfusableProjectil
             );
         }
 
-        HitResult hitResult = ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity);
+        HitResult hitResult = ProjectileUtil.getCollision(this, this::canHit);
         if (hitResult.getType() != HitResult.Type.MISS) {
-            this.onHit(hitResult);
+            this.onCollision(hitResult);
         }
 
-        Vec3 velocity = this.getDeltaMovement();
-        this.setPos(this.getX() + velocity.x, this.getY() + velocity.y, this.getZ() + velocity.z);
+        Vec3d velocity = this.getVelocity();
+        this.setPosition(this.getX() + velocity.x, this.getY() + velocity.y, this.getZ() + velocity.z);
 
-        if (!this.level().isClientSide && this.tickCount >= this.maxBeamAge) {
+        if (!this.getWorld().isClient && this.age >= this.maxBeamAge) {
             this.spawnDeathParticles();
             this.discard();
         }
     }
 
     @Override
-    protected void onHit(HitResult hitResult) {
-        super.onHit(hitResult);
-        if (!this.level().isClientSide && hitResult.getType() != HitResult.Type.MISS) {
+    protected void onCollision(HitResult hitResult) {
+        super.onCollision(hitResult);
+        if (!this.getWorld().isClient && hitResult.getType() != HitResult.Type.MISS) {
             this.spawnDeathParticles();
             this.discard();
         }
     }
 
     @Override
-    protected void onHitEntity(EntityHitResult entityHitResult) {
-        super.onHitEntity(entityHitResult);
+    protected void onEntityHit(EntityHitResult entityHitResult) {
+        super.onEntityHit(entityHitResult);
         Entity target = entityHitResult.getEntity();
         Entity owner = this.getOwner();
 
-        if (!this.level().isClientSide && target instanceof LivingEntity livingTarget && owner instanceof Player betterOwner) {
+        if (!this.getWorld().isClient && target instanceof LivingEntity livingTarget && owner instanceof PlayerEntity betterOwner) {
             ItemStack catalystOrigin = getItemStack();
             int fanfareLevel = 0;
             if (catalystOrigin != null && !catalystOrigin.isEmpty()) {
-                fanfareLevel = EnchantmentHelper.getItemEnchantmentLevel(FanfareEnchantment.FANFARE, catalystOrigin);
+                fanfareLevel = EnchantmentHelper.getLevel(FanfareEnchantment.FANFARE, catalystOrigin);
             }
 
             float baseDMG = 3.0F;
             float dmgBonus = 1.5F;
             float dmg = baseDMG + (fanfareLevel * dmgBonus);
 
-            var baseDamageSource = damageSources().playerAttack(betterOwner);
+            var baseDamageSource = getDamageSources().playerAttack(betterOwner);
 
             var infusedDamageSource = this.sevenelements$attemptInfusion(baseDamageSource, target);
 
             if (infusedDamageSource.isPresent()) {
-                livingTarget.hurt(infusedDamageSource.get(), dmg);
+                livingTarget.damage(infusedDamageSource.get(), dmg);
             } else {
-                livingTarget.hurt(baseDamageSource, dmg);
+                livingTarget.damage(baseDamageSource, dmg);
             }
 
             this.discard();
@@ -176,20 +172,20 @@ public class CatalystProjectile extends Projectile implements InfusableProjectil
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
+    protected void readCustomDataFromNbt(NbtCompound tag) {
+        super.readCustomDataFromNbt(tag);
         this.maxBeamAge = tag.getInt("MaxAge");
     }
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
+    protected void writeCustomDataToNbt(NbtCompound tag) {
+        super.writeCustomDataToNbt(tag);
         tag.putInt("MaxAge", this.maxBeamAge);
     }
 
     @Override
-    public Packet<ClientGamePacketListener> getAddEntityPacket() {
-        return new ClientboundAddEntityPacket(this);
+    public Packet<ClientPlayPacketListener> createSpawnPacket() {
+        return new EntitySpawnS2CPacket(this);
     }
 
     // residual from when based on the snowball
@@ -214,7 +210,7 @@ public class CatalystProjectile extends Projectile implements InfusableProjectil
 
     @Override
     public Optional<ElementalDamageSource> sevenelements$attemptInfusion(DamageSource source, Entity target) {
-        if (!(target instanceof LivingEntity livingTarget) || !(source.getEntity() instanceof LivingEntity attacker)) {
+        if (!(target instanceof LivingEntity livingTarget) || !(source.getAttacker() instanceof LivingEntity attacker)) {
             return Optional.empty();
         }
 

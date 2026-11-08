@@ -7,58 +7,58 @@ import net.coutman.welcomekitajima.entity.renderers.*;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobCategory;
+import net.minecraft.entity.EntityDimensions;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.SpawnGroup;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+import net.minecraft.util.Identifier;
 
 public class EntityRegistry {
     public static final EntityType<ACCGrunt> ACC_GRUNT_ENTITY_TYPE = Registry.register(
-            BuiltInRegistries.ENTITY_TYPE,
-            new ResourceLocation(WelcomeKitajima.MODID, "acc_grunt"),
-            FabricEntityTypeBuilder.create(MobCategory.MONSTER, ACCGrunt::new)
+            Registries.ENTITY_TYPE,
+            new Identifier(WelcomeKitajima.MODID, "acc_grunt"),
+            FabricEntityTypeBuilder.create(SpawnGroup.MONSTER, ACCGrunt::new)
                     .dimensions(EntityDimensions.fixed(0.6f, 1.95f))
                     .build()
     );
 
     public static EntityType<ElementalGolem> registerGolem(String name, Element element) {
         EntityType<ElementalGolem> type = Registry.register(
-                BuiltInRegistries.ENTITY_TYPE,
-                new ResourceLocation(WelcomeKitajima.MODID, name),
-                FabricEntityTypeBuilder.<ElementalGolem>create(MobCategory.MONSTER,
+                Registries.ENTITY_TYPE,
+                new Identifier(WelcomeKitajima.MODID, name),
+                FabricEntityTypeBuilder.<ElementalGolem>create(SpawnGroup.MONSTER,
                                 (entityType, level) -> new ElementalGolem(entityType, level, element))
                         .dimensions(EntityDimensions.fixed(1f, 2.5f)) // I have no fucking idea how big this is
                         .build()
         );
 
-        FabricDefaultAttributeRegistry.register(type, ElementalGolem.createAttributes());
+        FabricDefaultAttributeRegistry.register(type, ElementalGolem.createIronGolemAttributes());
         return type;
     }
 
     private static EntityType<ElementalSpirit> registerSpirit(String name, Element element) {
         EntityType<ElementalSpirit> type = Registry.register(
-                BuiltInRegistries.ENTITY_TYPE,
-                new ResourceLocation(WelcomeKitajima.MODID, name),
-                FabricEntityTypeBuilder.<ElementalSpirit>create(MobCategory.MONSTER,
+                Registries.ENTITY_TYPE,
+                new Identifier(WelcomeKitajima.MODID, name),
+                FabricEntityTypeBuilder.<ElementalSpirit>create(SpawnGroup.MONSTER,
                                 (entityType, level) -> new ElementalSpirit(entityType, level, element))
                         .dimensions(EntityDimensions.fixed(0.5f, 0.5f))
                         .build()
         );
 
-        FabricDefaultAttributeRegistry.register(type, ElementalSpirit.createAttributes());
+        FabricDefaultAttributeRegistry.register(type, ElementalSpirit.createAllayAttributes());
         return type;
     }
 
     // you're special. you get the vanilla builder.
     public static final EntityType<CatalystProjectile> CATALYST_PROJECTILE = Registry.register(
-            BuiltInRegistries.ENTITY_TYPE,
-            new ResourceLocation(WelcomeKitajima.MODID, "catalyst_projectile"),
-            EntityType.Builder.<CatalystProjectile>of(CatalystProjectile::new, MobCategory.MISC)
-                    .sized(0.5f, 0.5f)
-                    .clientTrackingRange(4)
-                    .updateInterval(10)
+            Registries.ENTITY_TYPE,
+            new Identifier(WelcomeKitajima.MODID, "catalyst_projectile"),
+            EntityType.Builder.<CatalystProjectile>create(CatalystProjectile::new, SpawnGroup.MISC)
+                    .setDimensions(0.5f, 0.5f)
+                    .maxTrackingRange(4)
+                    .trackingTickInterval(10)
                     .build("catalyst_projectile")
     );
 

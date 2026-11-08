@@ -1,38 +1,32 @@
 package net.coutman.welcomekitajima.item;
 
-import net.coutman.welcomekitajima.init.*;
-
 import net.coutman.welcomekitajima.WelcomeKitajima;
-import net.coutman.welcomekitajima.block.MiyashitaSakuraBlock;
 import net.coutman.welcomekitajima.init.CreativeTabRegistry;
 import net.coutman.welcomekitajima.init.EntityRegistry;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.item.*;
-import net.minecraft.world.level.block.Block;
-
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemGroups;
+import net.minecraft.item.SpawnEggItem;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.Rarity;
 import java.util.List;
 import java.util.function.Supplier;
 
 public class LosSpawnEggs extends SpawnEggItem {
-    public record Egg(String entityName, Supplier<? extends EntityType<? extends Mob>> entityType, int primaryColor, int secondaryColor, Rarity rarity) {
-        public Properties getProperties() {
-            return new Properties();
+    public record Egg(String entityName, Supplier<? extends EntityType<? extends MobEntity>> entityType, int primaryColor, int secondaryColor, Rarity rarity) {
+        public Settings getProperties() {
+            return new Settings();
         }
     }
 
-    public LosSpawnEggs(EntityType<? extends Mob> type, int primaryColor, int secondaryColor, Properties properties) {
+    public LosSpawnEggs(EntityType<? extends MobEntity> type, int primaryColor, int secondaryColor, Settings properties) {
         super(type, primaryColor, secondaryColor, properties);
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register(content -> content.accept(this));
-		ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.accept(this));
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.SPAWN_EGGS).register(content -> content.add(this));
+		ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.add(this));
     }
 
     public static final List<Egg> LOS_EGGS = List.of(
@@ -56,8 +50,8 @@ public class LosSpawnEggs extends SpawnEggItem {
             );
 
             Registry.register(
-                    BuiltInRegistries.ITEM,
-                    new ResourceLocation(WelcomeKitajima.MODID, egg.entityName()),
+                    Registries.ITEM,
+                    new Identifier(WelcomeKitajima.MODID, egg.entityName()),
                     spawnEggItem
             );
         }

@@ -5,51 +5,51 @@
 package net.coutman.welcomekitajima.init;
 
 import net.coutman.welcomekitajima.WelcomeKitajima;
-import net.minecraft.world.level.dimension.LevelStem;
-import net.minecraft.world.level.dimension.DimensionType;
-import net.minecraft.world.level.biome.Biome;
+import net.minecraft.registry.Registry;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.core.Registry;
+import net.minecraft.util.Identifier;
+import net.minecraft.world.biome.Biome;
+import net.minecraft.world.dimension.DimensionOptions;
+import net.minecraft.world.dimension.DimensionType;
 
 public class BiomeRegistry {
-	public static ResourceKey<Biome> EMPTY_SEKAI = ResourceKey.create(Registries.BIOME, new ResourceLocation(WelcomeKitajima.MODID, "empty_sekai"));
+	public static RegistryKey<Biome> EMPTY_SEKAI = RegistryKey.of(RegistryKeys.BIOME, new Identifier(WelcomeKitajima.MODID, "empty_sekai"));
 	// Kitajima Prefecture
-	public static ResourceKey<Biome> KITAJIMA_PREFECTURE = ResourceKey.create(
-			Registries.BIOME, new ResourceLocation(WelcomeKitajima.MODID, "kitajima_prefecture")
+	public static RegistryKey<Biome> KITAJIMA_PREFECTURE = RegistryKey.of(
+			RegistryKeys.BIOME, new Identifier(WelcomeKitajima.MODID, "kitajima_prefecture")
 	);
-	public static ResourceKey<Biome> KAZAGURUMA_ARCHIPELAGO = ResourceKey.create(
-			Registries.BIOME, new ResourceLocation(WelcomeKitajima.MODID, "kazaguruma_archipelago")
+	public static RegistryKey<Biome> KAZAGURUMA_ARCHIPELAGO = RegistryKey.of(
+			RegistryKeys.BIOME, new Identifier(WelcomeKitajima.MODID, "kazaguruma_archipelago")
 	);
-	public static ResourceKey<Biome> CHEMICAL_PLANT = ResourceKey.create(
-			Registries.BIOME, new ResourceLocation(WelcomeKitajima.MODID, "chemical_plant")
+	public static RegistryKey<Biome> CHEMICAL_PLANT = RegistryKey.of(
+			RegistryKeys.BIOME, new Identifier(WelcomeKitajima.MODID, "chemical_plant")
 	);
-	public static ResourceKey<Biome> YUKIMIYA = ResourceKey.create(
-			Registries.BIOME, new ResourceLocation(WelcomeKitajima.MODID, "yukimiya")
+	public static RegistryKey<Biome> YUKIMIYA = RegistryKey.of(
+			RegistryKeys.BIOME, new Identifier(WelcomeKitajima.MODID, "yukimiya")
 	);
 	// Miyashita Prefecture
-	public static ResourceKey<Biome> MIYASHITA_PREFECTURE = ResourceKey.create(
-			Registries.BIOME, new ResourceLocation(WelcomeKitajima.MODID, "miyashita_prefecture")
+	public static RegistryKey<Biome> MIYASHITA_PREFECTURE = RegistryKey.of(
+			RegistryKeys.BIOME, new Identifier(WelcomeKitajima.MODID, "miyashita_prefecture")
 	);
-	public static ResourceKey<Biome> STARDUST_VALLEY = ResourceKey.create(
-			Registries.BIOME, new ResourceLocation(WelcomeKitajima.MODID, "stardust_valley")
+	public static RegistryKey<Biome> STARDUST_VALLEY = RegistryKey.of(
+			RegistryKeys.BIOME, new Identifier(WelcomeKitajima.MODID, "stardust_valley")
 	);
 	// Hanasato Prefecture
-	public static ResourceKey<Biome> HANASATO_PREFECTURE = ResourceKey.create(
-			Registries.BIOME, new ResourceLocation(WelcomeKitajima.MODID, "hanasato_prefecture")
+	public static RegistryKey<Biome> HANASATO_PREFECTURE = RegistryKey.of(
+			RegistryKeys.BIOME, new Identifier(WelcomeKitajima.MODID, "hanasato_prefecture")
 	);
 
 	public static void loadEndBiomes() {
 	}
 
 	public static void load(MinecraftServer server) {
-		Registry<DimensionType> dimensionTypeRegistry = server.registryAccess().registryOrThrow(Registries.DIMENSION_TYPE);
-		Registry<LevelStem> levelStemTypeRegistry = server.registryAccess().registryOrThrow(Registries.LEVEL_STEM);
-		Registry<Biome> biomeRegistry = server.registryAccess().registryOrThrow(Registries.BIOME);
-		for (LevelStem levelStem : levelStemTypeRegistry.stream().toList()) {
-			DimensionType dimensionType = levelStem.type().value();
+		Registry<DimensionType> dimensionTypeRegistry = server.getRegistryManager().get(RegistryKeys.DIMENSION_TYPE);
+		Registry<DimensionOptions> levelStemTypeRegistry = server.getRegistryManager().get(RegistryKeys.DIMENSION);
+		Registry<Biome> biomeRegistry = server.getRegistryManager().get(RegistryKeys.BIOME);
+		for (DimensionOptions levelStem : levelStemTypeRegistry.stream().toList()) {
+			DimensionType dimensionType = levelStem.dimensionTypeEntry().value();
 
 		}
 	}

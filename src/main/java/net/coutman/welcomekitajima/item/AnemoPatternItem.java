@@ -4,23 +4,23 @@ import net.coutman.welcomekitajima.init.*;
 
 import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.BannerPatternItem;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.level.block.entity.BannerPattern;
+import net.minecraft.block.entity.BannerPattern;
+import net.minecraft.item.BannerPatternItem;
+import net.minecraft.item.ItemGroups;
+import net.minecraft.registry.RegistryKeys;
+import net.minecraft.registry.tag.TagKey;
+import net.minecraft.util.Identifier;
 
 public class AnemoPatternItem extends BannerPatternItem {
-    private static final TagKey<BannerPattern> ANEMO_PATTERN_TAG = TagKey.create(
-            Registries.BANNER_PATTERN,
-            new ResourceLocation("welcomekitajima", "anemo")
+    private static final TagKey<BannerPattern> ANEMO_PATTERN_TAG = TagKey.of(
+            RegistryKeys.BANNER_PATTERN,
+            new Identifier("welcomekitajima", "anemo")
     );
 
     public AnemoPatternItem() {
         super(ANEMO_PATTERN_TAG,
                 new FabricItemSettings().maxCount(1));
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(content -> content.accept(this));
-		ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.accept(this));
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(content -> content.add(this));
+		ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.add(this));
     }
 }

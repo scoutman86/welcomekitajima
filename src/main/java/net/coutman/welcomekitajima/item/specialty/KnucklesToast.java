@@ -3,14 +3,14 @@ package net.coutman.welcomekitajima.item.specialty;
 import net.coutman.welcomekitajima.init.CreativeTabRegistry;
 import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.level.Level;
+import net.minecraft.client.item.TooltipContext;
+import net.minecraft.item.FoodComponent;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
+import net.minecraft.util.Rarity;
+import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -20,19 +20,19 @@ public class KnucklesToast extends Item {
             super(
                     new FabricItemSettings()
                     .food(
-                            new FoodProperties.Builder()
-                                    .nutrition(3)
-                                    .saturationMod(0.5f)
+                            new FoodComponent.Builder()
+                                    .hunger(3)
+                                    .saturationModifier(0.5f)
                                     .build())
             .rarity(Rarity.UNCOMMON)
         );
         ItemGroupEvents.modifyEntriesEvent(
     CreativeTabRegistry.TAB_SPECIALTIES
-        ).register(content -> content.accept(this));
+        ).register(content -> content.add(this));
     }
 
     @Override
-    public void appendHoverText(ItemStack itemStack, @Nullable Level level, List<Component> list, TooltipFlag tooltipFlag) {
-        list.add(Component.translatable("itemTooltip.welcomekitajima.knuckle_sandwich").withStyle(ChatFormatting.GRAY));
+    public void appendTooltip(ItemStack itemStack, @Nullable World level, List<Text> list, TooltipContext tooltipFlag) {
+        list.add(Text.translatable("itemTooltip.welcomekitajima.knuckle_sandwich").formatted(Formatting.GRAY));
     }
 }

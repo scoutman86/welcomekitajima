@@ -1,67 +1,65 @@
 package net.coutman.welcomekitajima.entity.renderers;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.coutman.welcomekitajima.WelcomeKitajima;
 import net.coutman.welcomekitajima.entity.CatalystProjectile;
 
 import net.coutman.welcomekitajima.entity.models.CatalystProjectileModel;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.entity.EntityRenderer;
-import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
-
+import net.minecraft.client.render.OverlayTexture;
+import net.minecraft.client.render.RenderLayer;
+import net.minecraft.client.render.VertexConsumer;
+import net.minecraft.client.render.VertexConsumerProvider;
+import net.minecraft.client.render.entity.EntityRenderer;
+import net.minecraft.client.render.entity.EntityRendererFactory;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.util.Identifier;
 import java.util.HashMap;
 import java.util.Map;
 
 public class CatalystProjectileRenderer extends EntityRenderer<CatalystProjectile> {
     private final CatalystProjectileModel model;
 
-    private static final ResourceLocation BALLS = new ResourceLocation(WelcomeKitajima.MODID, "textures/entity/catalyst_beam.png");
+    private static final Identifier BALLS = new Identifier(WelcomeKitajima.MODID, "textures/entity/catalyst_beam.png");
 
-    private static final Map<String, ResourceLocation> ELEMENT_TEXTURES = new HashMap<>();
+    private static final Map<String, Identifier> ELEMENT_TEXTURES = new HashMap<>();
 
     static {
-        ELEMENT_TEXTURES.put("pyro", new ResourceLocation("welcomekitajima", "textures/entity/catalyst_beam_pyro.png"));
-        ELEMENT_TEXTURES.put("hydro", new ResourceLocation("welcomekitajima", "textures/entity/catalyst_beam_hydro.png"));
-        ELEMENT_TEXTURES.put("anemo", new ResourceLocation("welcomekitajima", "textures/entity/catalyst_beam_anemo.png"));
-        ELEMENT_TEXTURES.put("electro", new ResourceLocation("welcomekitajima", "textures/entity/catalyst_beam_electro.png"));
-        ELEMENT_TEXTURES.put("dendro", new ResourceLocation("welcomekitajima", "textures/entity/catalyst_beam_dendro.png"));
-        ELEMENT_TEXTURES.put("cryo", new ResourceLocation("welcomekitajima", "textures/entity/catalyst_beam_cryo.png"));
-        ELEMENT_TEXTURES.put("geo", new ResourceLocation("welcomekitajima", "textures/entity/catalyst_beam_geo.png"));
+        ELEMENT_TEXTURES.put("pyro", new Identifier("welcomekitajima", "textures/entity/catalyst_beam_pyro.png"));
+        ELEMENT_TEXTURES.put("hydro", new Identifier("welcomekitajima", "textures/entity/catalyst_beam_hydro.png"));
+        ELEMENT_TEXTURES.put("anemo", new Identifier("welcomekitajima", "textures/entity/catalyst_beam_anemo.png"));
+        ELEMENT_TEXTURES.put("electro", new Identifier("welcomekitajima", "textures/entity/catalyst_beam_electro.png"));
+        ELEMENT_TEXTURES.put("dendro", new Identifier("welcomekitajima", "textures/entity/catalyst_beam_dendro.png"));
+        ELEMENT_TEXTURES.put("cryo", new Identifier("welcomekitajima", "textures/entity/catalyst_beam_cryo.png"));
+        ELEMENT_TEXTURES.put("geo", new Identifier("welcomekitajima", "textures/entity/catalyst_beam_geo.png"));
     }
 
-    public CatalystProjectileRenderer(EntityRendererProvider.Context context) {
+    public CatalystProjectileRenderer(EntityRendererFactory.Context context) {
         super(context);
-        this.model = new CatalystProjectileModel(context.bakeLayer(CatalystProjectileModel.LAYER_LOCATION));
+        this.model = new CatalystProjectileModel(context.getPart(CatalystProjectileModel.LAYER_LOCATION));
     }
 
     @Override
-    public void render(CatalystProjectile entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
-        poseStack.pushPose();
+    public void render(CatalystProjectile entity, float entityYaw, float partialTicks, MatrixStack poseStack, VertexConsumerProvider buffer, int packedLight) {
+        poseStack.push();
 
-        poseStack.mulPose(com.mojang.math.Axis.YP.rotationDegrees(entity.getYRot() + 180.0f));
-        poseStack.mulPose(com.mojang.math.Axis.XP.rotationDegrees(entity.getXRot()));
+        poseStack.multiply(net.minecraft.util.math.RotationAxis.POSITIVE_Y.rotationDegrees(entity.getYaw() + 180.0f));
+        poseStack.multiply(net.minecraft.util.math.RotationAxis.POSITIVE_X.rotationDegrees(entity.getPitch()));
 
-        VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.entityTranslucent(this.getTextureLocation(entity)));
+        VertexConsumer vertexConsumer = buffer.getBuffer(RenderLayer.getEntityTranslucent(this.getTexture(entity)));
 
-        this.model.renderToBuffer(
+        this.model.render(
                 poseStack,
                 vertexConsumer,
                 packedLight,
-                OverlayTexture.NO_OVERLAY,
+                OverlayTexture.DEFAULT_UV,
                 1.0F, 1.0F, 1.0F, 1.0F
         );
 
-        poseStack.popPose();
+        poseStack.pop();
         super.render(entity, entityYaw, partialTicks, poseStack, buffer, packedLight);
     }
 
     @Override
-    public ResourceLocation getTextureLocation(CatalystProjectile entity) {
+    public Identifier getTexture(CatalystProjectile entity) {
         String element = entity.getInfusedElementId();
         return ELEMENT_TEXTURES.getOrDefault(element, BALLS);
     }

@@ -12,14 +12,14 @@
 */
 package net.coutman.welcomekitajima.init;
 
-import net.minecraft.world.level.levelgen.SurfaceRules;
+import net.minecraft.world.gen.surfacebuilder.MaterialRules;
 
 public class SurfaceRuleRegistry {
-	public static SurfaceRules.RuleSource makeOverworldRules() {
-		return SurfaceRules.sequence();
+	public static MaterialRules.MaterialRule makeOverworldRules() {
+		return MaterialRules.sequence();
 	}
 
-	public static SurfaceRules.RuleSource makeNetherRules() {
-		return SurfaceRules.sequence();
+	public static MaterialRules.MaterialRule makeNetherRules() {
+		return MaterialRules.sequence();
 	}
 }

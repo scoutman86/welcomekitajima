@@ -3,25 +3,26 @@ package net.coutman.welcomekitajima.item;
 import net.coutman.welcomekitajima.WelcomeKitajima;
 import net.coutman.welcomekitajima.init.CreativeTabRegistry;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.*;
+import net.minecraft.item.Item;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.Rarity;
 
 import java.util.*;
 
 public class ACCBadges extends Item {
     public static final Map<String, Item> ACC_BADGE_REGISTRY = new HashMap<>();
 
-    public ACCBadges(Properties properties) {
+    public ACCBadges(Settings properties) {
         super(properties);
-        ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.SMITHING_CRAFTING_ITEMS).register(content -> content.accept(this));
-		ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.accept(this));
+        ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.SMITHING_CRAFTING_ITEMS).register(content -> content.add(this));
+		ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.add(this));
     }
 
     public record ACCBadgeList(String registryName, Rarity rarity) {
-        public Item.Properties getProperties() {
-            return new Item.Properties().rarity(this.rarity);
+        public Item.Settings getProperties() {
+            return new Item.Settings().rarity(this.rarity);
         }
     }
 
@@ -34,7 +35,7 @@ public class ACCBadges extends Item {
     public static void register() {
         for (ACCBadgeList entry : ACC_BADGE_LISTS) {
             Item item = new ACCBadges(entry.getProperties());
-            Registry.register(BuiltInRegistries.ITEM, new ResourceLocation(WelcomeKitajima.MODID, entry.registryName), item);
+            Registry.register(Registries.ITEM, new Identifier(WelcomeKitajima.MODID, entry.registryName), item);
 
             ACC_BADGE_REGISTRY.put(entry.registryName, item);
         }

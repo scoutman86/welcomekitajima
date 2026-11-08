@@ -2,20 +2,20 @@ package net.coutman.welcomekitajima.entity.renderers;
 
 import net.coutman.welcomekitajima.WelcomeKitajima;
 import net.coutman.welcomekitajima.entity.ElementalGolem;
-import net.minecraft.client.model.IronGolemModel;
-import net.minecraft.client.model.geom.ModelLayers;
-import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.render.entity.EntityRendererFactory;
+import net.minecraft.client.render.entity.MobEntityRenderer;
+import net.minecraft.client.render.entity.model.EntityModelLayers;
+import net.minecraft.client.render.entity.model.IronGolemEntityModel;
+import net.minecraft.util.Identifier;
 
-public class ElementalGolemRenderer extends MobRenderer<ElementalGolem, IronGolemModel<ElementalGolem>> {
-    public ElementalGolemRenderer(EntityRendererProvider.Context context) {
-        super(context, new IronGolemModel<>(context.bakeLayer(ModelLayers.IRON_GOLEM)), 0.5f);
+public class ElementalGolemRenderer extends MobEntityRenderer<ElementalGolem, IronGolemEntityModel<ElementalGolem>> {
+    public ElementalGolemRenderer(EntityRendererFactory.Context context) {
+        super(context, new IronGolemEntityModel<>(context.getPart(EntityModelLayers.IRON_GOLEM)), 0.5f);
     }
 
     @Override
-    public ResourceLocation getTextureLocation(ElementalGolem entity) {
+    public Identifier getTexture(ElementalGolem entity) {
         String elementName = entity.getElement().name().toLowerCase();
-        return new ResourceLocation(WelcomeKitajima.MODID, "textures/entity/golem/" + elementName + ".png");
+        return new Identifier(WelcomeKitajima.MODID, "textures/entity/golem/" + elementName + ".png");
     }
 }

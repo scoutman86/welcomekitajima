@@ -5,22 +5,25 @@ import io.github.xrickastley.sevenelements.element.Element;
 import io.github.xrickastley.sevenelements.element.ElementalApplication;
 import io.github.xrickastley.sevenelements.element.ElementalApplications;
 import io.github.xrickastley.sevenelements.element.InternalCooldownContext;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.ai.goal.ActiveTargetGoal;
+import net.minecraft.entity.ai.goal.Goal;
+import net.minecraft.entity.ai.goal.LookAroundGoal;
+import net.minecraft.entity.ai.goal.LookAtEntityGoal;
+import net.minecraft.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.entity.ai.goal.WanderAroundFarGoal;
+import net.minecraft.entity.ai.pathing.Path;
+import net.minecraft.entity.attribute.DefaultAttributeContainer;
+import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.entity.passive.IronGolemEntity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.world.World;
 
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.*;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.animal.IronGolem;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.pathfinder.Path;
-
-public class ElementalGolem extends IronGolem {
+public class ElementalGolem extends IronGolemEntity {
     private final Element element;
 
-    public ElementalGolem(EntityType<? extends IronGolem> entityType, Level level, Element element) {
+    public ElementalGolem(EntityType<? extends IronGolemEntity> entityType, World level, Element element) {
         super(entityType, level);
         this.element = element;
     }
@@ -37,7 +40,7 @@ public class ElementalGolem extends IronGolem {
         }
 
         @Override
-        public boolean canUse() {
+        public boolean canStart() {
             return this.elementalGolem != null;
         }
 
@@ -66,7 +69,7 @@ public class ElementalGolem extends IronGolem {
         }
 
         @Override
-        public boolean canUse() {
+        public boolean canStart() {
             LivingEntity target = this.elementalGolem.getTarget();
             return target != null && !target.isAlive();
         }
@@ -74,27 +77,27 @@ public class ElementalGolem extends IronGolem {
         @Override
         public void start() {
             this.elementalGolem.setTarget(null);
-            this.elementalGolem.getNavigation().moveTo((Path) null, 0);
+            this.elementalGolem.getNavigation().startMovingAlong((Path) null, 0);
         }
     }
 
     @Override
-    protected void registerGoals() {
-        this.goalSelector.addGoal(0, new ElementalAuraApplicationGoal(this));
-        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.2D, false));
-        this.goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 1.0D));
-        this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 8.0F));
-        this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
-        this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 1));
+    protected void initGoals() {
+        this.goalSelector.add(0, new ElementalAuraApplicationGoal(this));
+        this.goalSelector.add(1, new MeleeAttackGoal(this, 1.2D, false));
+        this.goalSelector.add(2, new WanderAroundFarGoal(this, 1.0D));
+        this.goalSelector.add(3, new LookAtEntityGoal(this, PlayerEntity.class, 8.0F));
+        this.goalSelector.add(4, new LookAroundGoal(this));
+        this.goalSelector.add(5, new WanderAroundFarGoal(this, 1));
 
-        this.targetSelector.addGoal(0, new ElementalGolem.ResetTargetGoal(this));
-        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true));
+        this.targetSelector.add(0, new ElementalGolem.ResetTargetGoal(this));
+        this.targetSelector.add(1, new ActiveTargetGoal<>(this, PlayerEntity.class, true));
     }
 
-    public static AttributeSupplier.Builder createAttributes() {
-        return IronGolem.createAttributes()
-                .add(Attributes.MAX_HEALTH, 100.0D)
-                .add(Attributes.MOVEMENT_SPEED, 0.25D)
-                .add(Attributes.ATTACK_DAMAGE, 5.0D);
+    public static DefaultAttributeContainer.Builder createIronGolemAttributes() {
+        return IronGolemEntity.createIronGolemAttributes()
+                .add(EntityAttributes.GENERIC_MAX_HEALTH, 100.0D)
+                .add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.25D)
+                .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 5.0D);
     }
 }

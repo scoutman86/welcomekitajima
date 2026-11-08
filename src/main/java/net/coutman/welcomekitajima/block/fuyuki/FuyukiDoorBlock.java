@@ -1,23 +1,22 @@
 
 package net.coutman.welcomekitajima.block.fuyuki;
 
-import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.level.material.MapColor;
-import net.minecraft.world.level.storage.loot.LootParams;
-import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
-import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.BlockSetType;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.DoorBlock;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.core.BlockPos;
-import net.minecraft.client.renderer.RenderType;
-
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.minecraft.block.AbstractBlock;
+import net.minecraft.block.BlockSetType;
+import net.minecraft.block.BlockState;
+import net.minecraft.block.DoorBlock;
+import net.minecraft.block.MapColor;
+import net.minecraft.block.enums.DoubleBlockHalf;
+import net.minecraft.block.enums.Instrument;
+import net.minecraft.client.render.RenderLayer;
+import net.minecraft.item.ItemGroups;
+import net.minecraft.item.ItemStack;
+import net.minecraft.loot.context.LootContextParameterSet;
+import net.minecraft.sound.BlockSoundGroup;
+import net.minecraft.state.property.Properties;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.BlockView;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.api.Environment;
 import net.fabricmc.api.EnvType;
@@ -28,31 +27,31 @@ import java.util.List;
 import java.util.Collections;
 
 public class FuyukiDoorBlock extends DoorBlock {
-	public static BlockBehaviour.Properties PROPERTIES = BlockBehaviour.Properties.of()
-			.ignitedByLava()
-			.instrument(NoteBlockInstrument.BASS)
-			.sound(SoundType.WOOD)
+	public static AbstractBlock.Settings PROPERTIES = AbstractBlock.Settings.create()
+			.burnable()
+			.instrument(Instrument.BASS)
+			.sounds(BlockSoundGroup.WOOD)
 			.strength(2f)
-			.noOcclusion()
-			.isRedstoneConductor((bs, br, bp) -> false)
-			.mapColor(MapColor.QUARTZ);
+			.nonOpaque()
+			.solidBlock((bs, br, bp) -> false)
+			.mapColor(MapColor.OFF_WHITE);
 
 	public FuyukiDoorBlock() {
 		super(PROPERTIES, BlockSetType.OAK);
-		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(content -> content.accept(this));
-		ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.accept(this));
+		ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS).register(content -> content.add(this));
+		ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.add(this));
 	}
 
 	@Override
-	public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+	public int getOpacity(BlockState state, BlockView worldIn, BlockPos pos) {
 		return 0;
 	}
 
 	@Override
-	public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
-		if (state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) != DoubleBlockHalf.LOWER)
+	public List<ItemStack> getDroppedStacks(BlockState state, LootContextParameterSet.Builder builder) {
+		if (state.get(Properties.DOUBLE_BLOCK_HALF) != DoubleBlockHalf.LOWER)
 			return Collections.emptyList();
-		List<ItemStack> dropsOriginal = super.getDrops(state, builder);
+		List<ItemStack> dropsOriginal = super.getDroppedStacks(state, builder);
 		if (!dropsOriginal.isEmpty())
 			return dropsOriginal;
 		return Collections.singletonList(new ItemStack(this, 1));
@@ -60,6 +59,6 @@ public class FuyukiDoorBlock extends DoorBlock {
 
 	@Environment(EnvType.CLIENT)
 	public static void clientInit() {
-		BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.FUYUKI_DOOR, RenderType.cutoutMipped());
+		BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.FUYUKI_DOOR, RenderLayer.getCutoutMipped());
 	}
 }

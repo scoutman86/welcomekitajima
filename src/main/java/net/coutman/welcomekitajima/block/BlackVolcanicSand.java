@@ -6,31 +6,30 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.FallingBlock;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
-import net.minecraft.world.level.material.MapColor;
-import net.minecraft.world.level.storage.loot.LootParams;
-
+import net.minecraft.block.Block;
+import net.minecraft.block.BlockState;
+import net.minecraft.block.FallingBlock;
+import net.minecraft.block.MapColor;
+import net.minecraft.block.enums.Instrument;
+import net.minecraft.client.render.RenderLayer;
+import net.minecraft.item.BlockItem;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemGroups;
+import net.minecraft.item.ItemStack;
+import net.minecraft.loot.context.LootContextParameterSet;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+import net.minecraft.sound.BlockSoundGroup;
+import net.minecraft.util.Identifier;
 import java.util.Collections;
 import java.util.List;
 
 public class BlackVolcanicSand extends FallingBlock {
-	public static Properties PROPERTIES = Properties.of()
-			.instrument(NoteBlockInstrument.SNARE)
-			.sound(SoundType.SAND)
+	public static Settings PROPERTIES = Settings.create()
+			.instrument(Instrument.SNARE)
+			.sounds(BlockSoundGroup.SAND)
 			.strength(1.8f, 10f)
-			.mapColor(MapColor.COLOR_BLACK);
+			.mapColor(MapColor.BLACK);
 
 	static String blockRegistryName = "black_volcanic_sand";
 
@@ -38,27 +37,27 @@ public class BlackVolcanicSand extends FallingBlock {
 
 	public BlackVolcanicSand() {
 		super(PROPERTIES);
-		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(content -> content.accept(this));
-		ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.accept(this));
+		ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(content -> content.add(this));
+		ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.add(this));
 
 	}
 
 	@Override
 	@SuppressWarnings("all")
-	public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
-		List<ItemStack> dropsOriginal = super.getDrops(state, builder);
+	public List<ItemStack> getDroppedStacks(BlockState state, LootContextParameterSet.Builder builder) {
+		List<ItemStack> dropsOriginal = super.getDroppedStacks(state, builder);
 		if (!dropsOriginal.isEmpty())
 			return dropsOriginal;
 		return Collections.singletonList(new ItemStack(this, 1));
 	}
 
 	public static void register() {
-		Registry.register(BuiltInRegistries.BLOCK, new ResourceLocation(WelcomeKitajima.MODID, blockRegistryName), BLACK_VOLCANIC_SAND);
-		Registry.register(BuiltInRegistries.ITEM, new ResourceLocation(WelcomeKitajima.MODID, blockRegistryName), new BlockItem(BLACK_VOLCANIC_SAND, new Item.Properties()));
+		Registry.register(Registries.BLOCK, new Identifier(WelcomeKitajima.MODID, blockRegistryName), BLACK_VOLCANIC_SAND);
+		Registry.register(Registries.ITEM, new Identifier(WelcomeKitajima.MODID, blockRegistryName), new BlockItem(BLACK_VOLCANIC_SAND, new Item.Settings()));
 	}
 
 	@Environment(EnvType.CLIENT)
 	public static void clientInit() {
-		BlockRenderLayerMap.INSTANCE.putBlock(BLACK_VOLCANIC_SAND, RenderType.solid());
+		BlockRenderLayerMap.INSTANCE.putBlock(BLACK_VOLCANIC_SAND, RenderLayer.getSolid());
 	}
 }

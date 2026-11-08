@@ -236,6 +236,7 @@
   "item.welcomekitajima.peridot_cluster": "Peridot Cluster",
   "block.welcomekitajima.fuyuki_fence": "Fuyuki Fence",
   "block.welcomekitajima.fuyuki_leaves": "Fuyuki Leaves",
+  "block.welcomekitajima.fuyuki_sapling": "Fuyuki Sapling",
   "block.welcomekitajima.fuyuki_slab": "Fuyuki Slab",
   "block.welcomekitajima.fuyuki_wood": "Fuyuki Wood",
   "block.welcomekitajima.fuyuki_door": "Fuyuki Door",
@@ -250,6 +251,7 @@
   "block.welcomekitajima.stripped_fuyuki_wood": "Stripped Fuyuki Wood",
   "block.welcomekitajima.miyashita_sakura_fence": "Miyashita Sakura Fence",
   "block.welcomekitajima.miyashita_sakura_leaves": "Miyashita Sakura Leaves",
+  "block.welcomekitajima.miyashita_sakura_sapling": "Miyashita Sakura Sapling",
   "block.welcomekitajima.miyashita_sakura_slab": "Miyashita Sakura Slab",
   "block.welcomekitajima.miyashita_sakura_wood": "Miyashita Sakura Wood",
   "block.welcomekitajima.miyashita_sakura_door": "Miyashita Sakura Door",
@@ -264,6 +266,7 @@
   "block.welcomekitajima.stripped_miyashita_sakura_wood": "Stripped Miyashita Sakura Wood",
   "block.welcomekitajima.ashwood_fence": "Ashwood Fence",
   "block.welcomekitajima.ashwood_leaves": "Ashwood Leaves",
+  "block.welcomekitajima.ashwood_sapling": "Ashwood Sapling",
   "block.welcomekitajima.ashwood_slab": "Ashwood Slab",
   "block.welcomekitajima.ashwood_wood": "Ashwood Wood",
   "block.welcomekitajima.ashwood_door": "Ashwood Door",
@@ -354,5 +357,6 @@
   "entity.welcomekitajima.electro_spirit": "Electro Spirit",
   "entity.welcomekitajima.cryo_spirit": "Cryo Spirit",
   "subtitles.welcomekitajima.catalyst_shoot": "Catalyst fires",
+  "subtitles.welcomekitajima.rifle_shoot": "Rifle fires",
   "enchantment.welcomekitajima.fanfare": "Fanfare"
 }

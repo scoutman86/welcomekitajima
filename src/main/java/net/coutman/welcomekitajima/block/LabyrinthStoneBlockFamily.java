@@ -6,77 +6,81 @@ import net.coutman.welcomekitajima.init.BlockRegistry;
 import net.coutman.welcomekitajima.init.CreativeTabRegistry;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.*;
-import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.*;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
-import net.minecraft.world.level.material.MapColor;
-import net.minecraft.world.level.storage.loot.LootParams;
-
+import net.minecraft.block.AbstractBlock;
+import net.minecraft.block.Block;
+import net.minecraft.block.BlockState;
+import net.minecraft.block.MapColor;
+import net.minecraft.block.SlabBlock;
+import net.minecraft.block.StairsBlock;
+import net.minecraft.block.enums.Instrument;
+import net.minecraft.client.render.RenderLayer;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemGroups;
+import net.minecraft.item.ItemStack;
+import net.minecraft.loot.context.LootContextParameterSet;
+import net.minecraft.registry.RegistryKeys;
+import net.minecraft.registry.tag.TagKey;
+import net.minecraft.sound.BlockSoundGroup;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.BlockView;
 import java.util.*;
 import java.util.function.Supplier;
 
 public class LabyrinthStoneBlockFamily {
-    public static BlockBehaviour.Properties PROPERTIES = BlockBehaviour.Properties.of()
-            .instrument(NoteBlockInstrument.BASEDRUM)
-            .sound(SoundType.STONE)
+    public static AbstractBlock.Settings PROPERTIES = AbstractBlock.Settings.create()
+            .instrument(Instrument.BASEDRUM)
+            .sounds(BlockSoundGroup.STONE)
             .mapColor(MapColor.TERRACOTTA_YELLOW)
             .strength(1.8f, 10f)
-            .requiresCorrectToolForDrops();
+            .requiresTool();
 
-    static final TagKey<Block> LABYRINTH_BLOCK_FAMILY = TagKey.create(
-            Registries.BLOCK,
-            new ResourceLocation(WelcomeKitajima.MODID, "labyrinth_block")
+    static final TagKey<Block> LABYRINTH_BLOCK_FAMILY = TagKey.of(
+            RegistryKeys.BLOCK,
+            new Identifier(WelcomeKitajima.MODID, "labyrinth_block")
     );
 
     public static class LabyrinthBaseBlock extends Block {
         private final Supplier<Item> drop;
 
-        public LabyrinthBaseBlock(Properties properties, Supplier<Item> drop){
+        public LabyrinthBaseBlock(Settings properties, Supplier<Item> drop){
             super(properties);
             this.drop = drop;
-            ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(content -> content.accept(this));
-		ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.accept(this));
+            ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS).register(content -> content.add(this));
+		ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.add(this));
 
-            ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.accept(this));
-		ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.accept(this));
+            ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.add(this));
+		ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.add(this));
 
         }
 
         @Override
         @SuppressWarnings("deprecation")
-        public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
-            List<ItemStack> dropsOriginal = super.getDrops(state, builder);
+        public List<ItemStack> getDroppedStacks(BlockState state, LootContextParameterSet.Builder builder) {
+            List<ItemStack> dropsOriginal = super.getDroppedStacks(state, builder);
             if (!dropsOriginal.isEmpty()) return dropsOriginal;
             return Collections.singletonList(new ItemStack(drop != null ? drop.get() : this));
         }
     }
 
-    public static class LabyrinthBaseStairBlock extends StairBlock {
+    public static class LabyrinthBaseStairBlock extends StairsBlock {
         private final Supplier<Item> drop;
 
-        public LabyrinthBaseStairBlock(BlockState blockState, Properties properties, Supplier<Item> drop){
+        public LabyrinthBaseStairBlock(BlockState blockState, Settings properties, Supplier<Item> drop){
             super(blockState, properties);
             this.drop = drop;
-            ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(content -> content.accept(this));
-		ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.accept(this));
+            ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS).register(content -> content.add(this));
+		ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.add(this));
 
-            ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.accept(this));
-		ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.accept(this));
+            ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.add(this));
+		ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.add(this));
 
         }
 
         @Override
         @SuppressWarnings("deprecation")
-        public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
-            List<ItemStack> dropsOriginal = super.getDrops(state, builder);
+        public List<ItemStack> getDroppedStacks(BlockState state, LootContextParameterSet.Builder builder) {
+            List<ItemStack> dropsOriginal = super.getDroppedStacks(state, builder);
             if (!dropsOriginal.isEmpty()) return dropsOriginal;
             return Collections.singletonList(new ItemStack(drop != null ? drop.get() : this));
         }
@@ -85,53 +89,53 @@ public class LabyrinthStoneBlockFamily {
     public static class LabyrinthBaseSlabBlock extends SlabBlock {
         private final Supplier<Item> drop;
 
-        public LabyrinthBaseSlabBlock(Properties properties, Supplier<Item> drop){
+        public LabyrinthBaseSlabBlock(Settings properties, Supplier<Item> drop){
             super(properties);
             this.drop = drop;
-            ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(content -> content.accept(this));
-		ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.accept(this));
+            ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS).register(content -> content.add(this));
+		ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.add(this));
 
-            ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.accept(this));
-		ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.accept(this));
+            ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.add(this));
+		ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.add(this));
 
         }
 
         @Override
         @SuppressWarnings("deprecation")
-        public int getLightBlock(BlockState state, BlockGetter worldIn, BlockPos pos) {
+        public int getOpacity(BlockState state, BlockView worldIn, BlockPos pos) {
             return 0;
         }
 
         @Override
         @SuppressWarnings("deprecation")
-        public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
-            List<ItemStack> dropsOriginal = super.getDrops(state, builder);
+        public List<ItemStack> getDroppedStacks(BlockState state, LootContextParameterSet.Builder builder) {
+            List<ItemStack> dropsOriginal = super.getDroppedStacks(state, builder);
             if (!dropsOriginal.isEmpty()) return dropsOriginal;
             return Collections.singletonList(new ItemStack(drop != null ? drop.get() : this));
         }
     }
 
     public static void clientInit() {
-        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.LABYRINTH_STONE, RenderType.solid());
+        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.LABYRINTH_STONE, RenderLayer.getSolid());
 
-        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.COBBLED_LABYRINTH_STONE, RenderType.solid());
-        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.COBBLED_LABYRINTH_STONE_SLAB, RenderType.solid());
-        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.COBBLED_LABYRINTH_STONE_STAIRS, RenderType.solid());
+        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.COBBLED_LABYRINTH_STONE, RenderLayer.getSolid());
+        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.COBBLED_LABYRINTH_STONE_SLAB, RenderLayer.getSolid());
+        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.COBBLED_LABYRINTH_STONE_STAIRS, RenderLayer.getSolid());
 
-        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.POLISHED_LABYRINTH_STONE, RenderType.solid());
-        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.POLISHED_LABYRINTH_STONE_SLAB, RenderType.solid());
-        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.POLISHED_LABYRINTH_STONE_STAIRS, RenderType.solid());
+        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.POLISHED_LABYRINTH_STONE, RenderLayer.getSolid());
+        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.POLISHED_LABYRINTH_STONE_SLAB, RenderLayer.getSolid());
+        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.POLISHED_LABYRINTH_STONE_STAIRS, RenderLayer.getSolid());
 
-        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.POLISHED_LABYRINTH_STONE_BRICKS, RenderType.solid());
-        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.POLISHED_LABYRINTH_STONE_BRICK_SLAB, RenderType.solid());
-        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.POLISHED_LABYRINTH_STONE_BRICK_STAIRS, RenderType.solid());
+        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.POLISHED_LABYRINTH_STONE_BRICKS, RenderLayer.getSolid());
+        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.POLISHED_LABYRINTH_STONE_BRICK_SLAB, RenderLayer.getSolid());
+        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.POLISHED_LABYRINTH_STONE_BRICK_STAIRS, RenderLayer.getSolid());
 
-        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.POLISHED_LABYRINTH_STONE_TILES, RenderType.solid());
-        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.POLISHED_LABYRINTH_STONE_TILE_SLAB, RenderType.solid());
-        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.POLISHED_LABYRINTH_STONE_TILE_STAIRS, RenderType.solid());
+        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.POLISHED_LABYRINTH_STONE_TILES, RenderLayer.getSolid());
+        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.POLISHED_LABYRINTH_STONE_TILE_SLAB, RenderLayer.getSolid());
+        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.POLISHED_LABYRINTH_STONE_TILE_STAIRS, RenderLayer.getSolid());
 
-        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.CHISELED_LABYRINTH_STONE, RenderType.solid());
-        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.CHISELED_LABYRINTH_STONE_SLAB, RenderType.solid());
-        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.CHISELED_LABYRINTH_STONE_STAIRS, RenderType.solid());
+        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.CHISELED_LABYRINTH_STONE, RenderLayer.getSolid());
+        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.CHISELED_LABYRINTH_STONE_SLAB, RenderLayer.getSolid());
+        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.CHISELED_LABYRINTH_STONE_STAIRS, RenderLayer.getSolid());
     }
 }

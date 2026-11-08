@@ -20,5 +20,12 @@
     "sounds": [
       "welcomekitajima:item/shotgun_shoot"
     ]
+  },
+  "item.rifle.shoot": {
+    "category": "player",
+    "subtitle": "subtitles.welcomekitajima.rifle_shoot",
+    "sounds": [
+      "welcomekitajima:item/rifle_shoot"
+    ]
   }
 }

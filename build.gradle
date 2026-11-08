@@ -35,10 +35,10 @@ repositories {
 
 dependencies {
     minecraft "com.mojang:minecraft:1.20.1"
-    mappings loom.officialMojangMappings()
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
     modImplementation "net.fabricmc:fabric-loader:${project.fabric_loader_ver}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:0.92.6+1.20.1"
-    include modImplementation (annotationProcessor("io.github.llamalad7:mixinextras-fabric:0.5.3"))
+    include modImplementation (annotationProcessor("io.github.llamalad7:mixinextras-fabric:0.5.5"))
 
     // add support for seven elements and its requirements
     modImplementation "maven.modrinth:seven-elements:${project.seven_elements_version}"

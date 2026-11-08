@@ -1,5 +1,5 @@
 {
-  "parent": "item/handheld",
+  "parent": "item/crossbow",
   "textures": {
     "layer0": "welcomekitajima:item/catalyst/shotgun"
   },
@@ -12,6 +12,16 @@
     "thirdperson_lefthand": {
       "rotation": [-45, -90, 0],
       "translation": [0, 1, -1],
+      "scale": [1, 1, 1]
+    },
+	"firstperson_righthand": {
+      "rotation": [-40, 90, 0],
+      "translation": [-2, 3, 0],
+      "scale": [1, 1, 1]
+    },
+	"firstperson_lefthand": {
+      "rotation": [45, -90, 0],
+      "translation": [2, 5, 0],
       "scale": [1, 1, 1]
     }
   }

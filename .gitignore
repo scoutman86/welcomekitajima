@@ -26,3 +26,5 @@ replay_pid*
 /run
 /build
 /.idea
+/remappedSrc
+/mojmapSrc

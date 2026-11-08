@@ -1,22 +1,21 @@
 package net.coutman.welcomekitajima.init;
 
 import net.coutman.welcomekitajima.WelcomeKitajima;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.fabricmc.fabric.api.registry.StrippableBlockRegistry;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.Registry;
-
+import net.minecraft.block.Block;
+import net.minecraft.block.Blocks;
+import net.minecraft.item.ItemGroups;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+import net.minecraft.util.Identifier;
 import net.coutman.welcomekitajima.init.TreeRegistry.*;
 
 import net.coutman.welcomekitajima.block.*;
 import net.coutman.welcomekitajima.block.fuyuki.*;
 import net.coutman.welcomekitajima.block.miyashita_sakura.*;
 import net.coutman.welcomekitajima.block.ashwood.*;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SaplingBlock;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 
 public class BlockRegistry {
 	public static Block EMPTY_SEKAI_STONE;
@@ -42,6 +41,7 @@ public class BlockRegistry {
 	public static Block FUYUKI_LOG;
 	public static Block FUYUKI_PLANKS;
 	public static Block FUYUKI_LEAVES;
+	public static Block FUYUKI_SAPLING;
 	public static Block FUYUKI_STAIRS;
 	public static Block FUYUKI_SLAB;
 	public static Block FUYUKI_FENCE;
@@ -53,11 +53,11 @@ public class BlockRegistry {
 	public static Block STRIPPED_FUYUKI_LOG;
 	public static Block STRIPPED_FUYUKI_WOOD;
 	// miyashita sakura
-	public static Block MIYASHITA_SAKURA_SAPLING;
 	public static Block MIYASHITA_SAKURA_WOOD;
 	public static Block MIYASHITA_SAKURA_LOG;
 	public static Block MIYASHITA_SAKURA_PLANKS;
 	public static Block MIYASHITA_SAKURA_LEAVES;
+	public static Block MIYASHITA_SAKURA_SAPLING;
 	public static Block MIYASHITA_SAKURA_STAIRS;
 	public static Block MIYASHITA_SAKURA_SLAB;
 	public static Block MIYASHITA_SAKURA_FENCE;
@@ -73,6 +73,7 @@ public class BlockRegistry {
 	public static Block ASHWOOD_LOG;
 	public static Block ASHWOOD_PLANKS;
 	public static Block ASHWOOD_LEAVES;
+	public static Block ASHWOOD_SAPLING;
 	public static Block ASHWOOD_STAIRS;
 	public static Block ASHWOOD_SLAB;
 	public static Block ASHWOOD_FENCE;
@@ -125,6 +126,9 @@ public class BlockRegistry {
 		FUYUKI_LOG = register("fuyuki_log", new FuyukiLogBlock());
 		FUYUKI_PLANKS = register("fuyuki_planks", new FuyukiPlanksBlock());
 		FUYUKI_LEAVES = register("fuyuki_leaves", new FuyukiLeavesBlock());
+		FUYUKI_SAPLING = register("fuyuki_sapling", Saplings.FUYUKI_SAPLING);
+		ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(content -> content.add(FUYUKI_SAPLING));
+		ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.add(FUYUKI_SAPLING));
 		FUYUKI_STAIRS = register("fuyuki_stairs", new FuyukiStairsBlock());
 		FUYUKI_SLAB = register("fuyuki_slab", new FuyukiSlabBlock());
 		FUYUKI_FENCE = register("fuyuki_fence", new FuyukiFenceBlock());
@@ -137,11 +141,13 @@ public class BlockRegistry {
 		STRIPPED_FUYUKI_WOOD = register("stripped_fuyuki_wood", new FuyukiStrippedWoodBlock());
 		FuyukiSignBlock.register();
 		// Miyashita Sakura Blocks
-		MIYASHITA_SAKURA_SAPLING = register("miyashita_sakura_sapling", Saplings.MIYASHITA_SAKURA_SAPLING);
 		MIYASHITA_SAKURA_WOOD = register("miyashita_sakura_wood", new MiyashitaSakuraWoodBlock());
 		MIYASHITA_SAKURA_LOG = register("miyashita_sakura_log", new MiyashitaSakuraLogBlock());
 		MIYASHITA_SAKURA_PLANKS = register("miyashita_sakura_planks", new MiyashitaSakuraPlanksBlock());
 		MIYASHITA_SAKURA_LEAVES = register("miyashita_sakura_leaves", new MiyashitaSakuraLeavesBlock());
+		MIYASHITA_SAKURA_SAPLING = register("miyashita_sakura_sapling", Saplings.MIYASHITA_SAKURA_SAPLING);
+		ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(content -> content.add(MIYASHITA_SAKURA_SAPLING));
+		ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.add(MIYASHITA_SAKURA_SAPLING));
 		MIYASHITA_SAKURA_STAIRS = register("miyashita_sakura_stairs", new MiyashitaSakuraStairsBlock());
 		MIYASHITA_SAKURA_SLAB = register("miyashita_sakura_slab", new MiyashitaSakuraSlabBlock());
 		MIYASHITA_SAKURA_FENCE = register("miyashita_sakura_fence", new MiyashitaSakuraFenceBlock());
@@ -158,6 +164,9 @@ public class BlockRegistry {
 		ASHWOOD_LOG = register("ashwood_log", new AshwoodLogBlock());
 		ASHWOOD_PLANKS = register("ashwood_planks", new AshwoodPlanksBlock());
 		ASHWOOD_LEAVES = register("ashwood_leaves", new AshwoodLeavesBlock());
+		ASHWOOD_SAPLING = register("ashwood_sapling", Saplings.ASHWOOD_SAPLING);
+		ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(content -> content.add(ASHWOOD_SAPLING));
+		ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.add(ASHWOOD_SAPLING));
 		ASHWOOD_STAIRS = register("ashwood_stairs", new AshwoodStairsBlock());
 		ASHWOOD_SLAB = register("ashwood_slab", new AshwoodSlabBlock());
 		ASHWOOD_FENCE = register("ashwood_fence", new AshwoodFenceBlock());
@@ -176,35 +185,35 @@ public class BlockRegistry {
 		COBBLED_LABYRINTH_STONE = register("cobbled_labyrinth_stone",
 				new LabyrinthStoneBlockFamily.LabyrinthBaseBlock(LabyrinthStoneBlockFamily.PROPERTIES, null));
 		COBBLED_LABYRINTH_STONE_STAIRS = register("cobbled_labyrinth_stone_stairs",
-				new LabyrinthStoneBlockFamily.LabyrinthBaseStairBlock(Blocks.AIR.defaultBlockState(), LabyrinthStoneBlockFamily.PROPERTIES, null));
+				new LabyrinthStoneBlockFamily.LabyrinthBaseStairBlock(Blocks.AIR.getDefaultState(), LabyrinthStoneBlockFamily.PROPERTIES, null));
 		COBBLED_LABYRINTH_STONE_SLAB = register("cobbled_labyrinth_stone_slab",
 				new LabyrinthStoneBlockFamily.LabyrinthBaseSlabBlock(LabyrinthStoneBlockFamily.PROPERTIES, null));
 		// polished
 		POLISHED_LABYRINTH_STONE = register("polished_labyrinth_stone",
 				new LabyrinthStoneBlockFamily.LabyrinthBaseBlock(LabyrinthStoneBlockFamily.PROPERTIES, null));
 		POLISHED_LABYRINTH_STONE_STAIRS = register("polished_labyrinth_stone_stairs",
-				new LabyrinthStoneBlockFamily.LabyrinthBaseStairBlock(Blocks.AIR.defaultBlockState(), LabyrinthStoneBlockFamily.PROPERTIES, null));
+				new LabyrinthStoneBlockFamily.LabyrinthBaseStairBlock(Blocks.AIR.getDefaultState(), LabyrinthStoneBlockFamily.PROPERTIES, null));
 		POLISHED_LABYRINTH_STONE_SLAB = register("polished_labyrinth_stone_slab",
 				new LabyrinthStoneBlockFamily.LabyrinthBaseSlabBlock(LabyrinthStoneBlockFamily.PROPERTIES, null));
 
 		POLISHED_LABYRINTH_STONE_BRICKS = register("polished_labyrinth_stone_bricks",
 				new LabyrinthStoneBlockFamily.LabyrinthBaseBlock(LabyrinthStoneBlockFamily.PROPERTIES, null));
 		POLISHED_LABYRINTH_STONE_BRICK_STAIRS = register("polished_labyrinth_stone_brick_stairs",
-				new LabyrinthStoneBlockFamily.LabyrinthBaseStairBlock(Blocks.AIR.defaultBlockState(), LabyrinthStoneBlockFamily.PROPERTIES, null));
+				new LabyrinthStoneBlockFamily.LabyrinthBaseStairBlock(Blocks.AIR.getDefaultState(), LabyrinthStoneBlockFamily.PROPERTIES, null));
 		POLISHED_LABYRINTH_STONE_BRICK_SLAB = register("polished_labyrinth_stone_brick_slab",
 				new LabyrinthStoneBlockFamily.LabyrinthBaseSlabBlock(LabyrinthStoneBlockFamily.PROPERTIES, null));
 
 		POLISHED_LABYRINTH_STONE_TILES = register("polished_labyrinth_stone_tiles",
 				new LabyrinthStoneBlockFamily.LabyrinthBaseBlock(LabyrinthStoneBlockFamily.PROPERTIES, null));
 		POLISHED_LABYRINTH_STONE_TILE_STAIRS = register("polished_labyrinth_stone_tile_stairs",
-				new LabyrinthStoneBlockFamily.LabyrinthBaseStairBlock(Blocks.AIR.defaultBlockState(), LabyrinthStoneBlockFamily.PROPERTIES, null));
+				new LabyrinthStoneBlockFamily.LabyrinthBaseStairBlock(Blocks.AIR.getDefaultState(), LabyrinthStoneBlockFamily.PROPERTIES, null));
 		POLISHED_LABYRINTH_STONE_TILE_SLAB = register("polished_labyrinth_stone_tile_slab",
 				new LabyrinthStoneBlockFamily.LabyrinthBaseSlabBlock(LabyrinthStoneBlockFamily.PROPERTIES, null));
 
 		CHISELED_LABYRINTH_STONE = register("chiseled_labyrinth_stone",
 				new LabyrinthStoneBlockFamily.LabyrinthBaseBlock(LabyrinthStoneBlockFamily.PROPERTIES, null));
 		CHISELED_LABYRINTH_STONE_STAIRS = register("chiseled_labyrinth_stone_stairs",
-				new LabyrinthStoneBlockFamily.LabyrinthBaseStairBlock(Blocks.AIR.defaultBlockState(), LabyrinthStoneBlockFamily.PROPERTIES, null));
+				new LabyrinthStoneBlockFamily.LabyrinthBaseStairBlock(Blocks.AIR.getDefaultState(), LabyrinthStoneBlockFamily.PROPERTIES, null));
 		CHISELED_LABYRINTH_STONE_SLAB = register("chiseled_labyrinth_stone_slab",
 				new LabyrinthStoneBlockFamily.LabyrinthBaseSlabBlock(LabyrinthStoneBlockFamily.PROPERTIES, null));
 
@@ -278,6 +287,8 @@ public class BlockRegistry {
 		AshwoodDoorBlock.clientInit();
 		AshwoodTrapdoorBlock.clientInit();
 
+		Saplings.clientInit();
+
 		LabyrinthStoneBlockFamily.clientInit();
 
 		TrafficLamps.clientInit();
@@ -285,6 +296,6 @@ public class BlockRegistry {
 	}
 
 	private static Block register(String registryName, Block block) {
-		return Registry.register(BuiltInRegistries.BLOCK, new ResourceLocation(WelcomeKitajima.MODID, registryName), block);
+		return Registry.register(Registries.BLOCK, new Identifier(WelcomeKitajima.MODID, registryName), block);
 	}
 }

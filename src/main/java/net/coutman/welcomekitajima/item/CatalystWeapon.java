@@ -4,17 +4,19 @@ import net.coutman.welcomekitajima.init.*;
 
 import net.coutman.welcomekitajima.WelcomeKitajima;
 import net.coutman.welcomekitajima.entity.*;
-import net.coutman.welcomekitajima.init.SoundRegistry;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.*;
-import net.minecraft.world.level.*;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemGroups;
+import net.minecraft.item.ItemStack;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+import net.minecraft.sound.SoundEvent;
+import net.minecraft.util.Hand;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.Rarity;
+import net.minecraft.util.TypedActionResult;
+import net.minecraft.world.World;
 
 import java.util.HashMap;
 import java.util.List;
@@ -27,18 +29,18 @@ public class CatalystWeapon extends Item {
     private final float cooldown;
     private final SoundEvent catalystFireSound;
 
-    public CatalystWeapon(Properties properties, float speed, float cooldown, SoundEvent catalystFireSound) {
+    public CatalystWeapon(Settings properties, float speed, float cooldown, SoundEvent catalystFireSound) {
         super(properties);
         this.speed = speed;
         this.cooldown = cooldown;
         this.catalystFireSound = catalystFireSound;
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(content -> content.accept(this));
-		ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.accept(this));
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT).register(content -> content.add(this));
+		ItemGroupEvents.modifyEntriesEvent(CreativeTabRegistry.GENERAL_KITAJIMA_TAB).register(content -> content.add(this));
     }
 
     public record CatalystList(String registryName, Rarity rarity, float speed, float cooldown, SoundEvent sound) {
-        public Item.Properties getProperties() {
-            return new Item.Properties().rarity(this.rarity).stacksTo(1);
+        public Item.Settings getProperties() {
+            return new Item.Settings().rarity(this.rarity).maxCount(1);
         }
     }
 
@@ -47,36 +49,36 @@ public class CatalystWeapon extends Item {
         new CatalystList("frigid_core", Rarity.RARE, 1.5f, 10f, SoundRegistry.CATALYST_SHOOT),
         new CatalystList("glimmering_twilight", Rarity.RARE, 1.5f, 10f, SoundRegistry.CATALYST_SHOOT),
         new CatalystList("adventurer_tome", Rarity.RARE, 1.5f, 10f, SoundRegistry.CATALYST_SHOOT),
-        new CatalystList("unyielding_blaze", Rarity.RARE, 5f, 20f, SoundRegistry.SHOTGUN_SHOOT)
+        new CatalystList("unyielding_blaze", Rarity.RARE, 5f, 5f, SoundRegistry.RIFLE_SHOOT)
     );
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        if (!level.isClientSide) {
+    public TypedActionResult<ItemStack> use(World level, PlayerEntity player, Hand hand) {
+        if (!level.isClient) {
                 CatalystProjectile projectile = new CatalystProjectile(level, player);
-                projectile.sevenelements$setOriginStack(player.getItemInHand(hand));
-                projectile.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0f, this.speed, 1.0f);
-                level.addFreshEntity(projectile);
+                projectile.sevenelements$setOriginStack(player.getStackInHand(hand));
+                projectile.setVelocity(player, player.getPitch(), player.getYaw(), 0.0f, this.speed, 1.0f);
+                level.spawnEntity(projectile);
 
                 level.playSound(
                         null,
                         player.getX(), player.getY(), player.getZ(),
                         this.catalystFireSound,
-                        net.minecraft.sounds.SoundSource.PLAYERS,
+                        net.minecraft.sound.SoundCategory.PLAYERS,
                         0.8F,
                         1.0F
                 );
 
-                player.getCooldowns().addCooldown(this, Math.round(this.cooldown));
+                player.getItemCooldownManager().set(this, Math.round(this.cooldown));
             }
 
-        return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
+        return TypedActionResult.success(player.getStackInHand(hand), level.isClient());
     }
 
     public static void register() {
         for (CatalystList entry : CATALYST_LISTS) {
             Item item = new CatalystWeapon(entry.getProperties(), entry.speed, entry.cooldown, entry.sound);
-            Registry.register(BuiltInRegistries.ITEM, new ResourceLocation(WelcomeKitajima.MODID, entry.registryName), item);
+            Registry.register(Registries.ITEM, new Identifier(WelcomeKitajima.MODID, entry.registryName), item);
 
             CATALYST_REGISTRY.put(entry.registryName, item);
         }

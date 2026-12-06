@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "welcomekitajima:block/hinoki_slab"
+    },
+    "type=top": {
+      "model": "welcomekitajima:block/hinoki_slab_top"
+    },
+    "type=double": {
+      "model": "welcomekitajima:block/hinoki_slab_full"
+    }
+  }
+}

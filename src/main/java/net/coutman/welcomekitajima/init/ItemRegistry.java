@@ -43,66 +43,83 @@ public class ItemRegistry {
 	// boss drops
 	public static Item PROJECTION_PYRO_DROP;
 	public static Item PROJECTION_ELECTRO_DROP;
+
 	// tree
 	public static Item FUYUKI_LOG;
 	public static Item MIYASHITA_SAKURA_LOG;
 	public static Item ASHWOOD_LOG;
+	public static Item HINOKI_LOG;
 
 	public static Item FUYUKI_WOOD;
 	public static Item MIYASHITA_SAKURA_WOOD;
 	public static Item ASHWOOD_WOOD;
+	public static Item HINOKI_WOOD;
 
 	public static Item FUYUKI_PLANKS;
 	public static Item MIYASHITA_SAKURA_PLANKS;
 	public static Item ASHWOOD_PLANKS;
+	public static Item HINOKI_PLANKS;
 
 	public static Item FUYUKI_LEAVES;
 	public static Item MIYASHITA_SAKURA_LEAVES;
 	public static Item ASHWOOD_LEAVES;
+	public static Item HINOKI_LEAVES;
 
 	public static Item FUYUKI_SAPLING;
 	public static Item MIYASHITA_SAKURA_SAPLING;
 	public static Item ASHWOOD_SAPLING;
+	public static Item HINOKI_SAPLING;
 
 	public static Item FUYUKI_STAIRS;
 	public static Item MIYASHITA_SAKURA_STAIRS;
 	public static Item ASHWOOD_STAIRS;
+	public static Item HINOKI_STAIRS;
 
 	public static Item FUYUKI_SLAB;
 	public static Item MIYASHITA_SAKURA_SLAB;
 	public static Item ASHWOOD_SLAB;
+	public static Item HINOKI_SLAB;
 
 	public static Item FUYUKI_FENCE;
 	public static Item MIYASHITA_SAKURA_FENCE;
 	public static Item ASHWOOD_FENCE;
+	public static Item HINOKI_FENCE;
 
 	public static Item FUYUKI_FENCE_GATE;
 	public static Item MIYASHITA_SAKURA_FENCE_GATE;
 	public static Item ASHWOOD_FENCE_GATE;
+	public static Item HINOKI_FENCE_GATE;
 
 	public static Item FUYUKI_PRESSURE_PLATE;
 	public static Item MIYASHITA_SAKURA_PRESSURE_PLATE;
 	public static Item ASHWOOD_PRESSURE_PLATE;
+	public static Item HINOKI_PRESSURE_PLATE;
 
 	public static Item FUYUKI_BUTTON;
 	public static Item MIYASHITA_SAKURA_BUTTON;
 	public static Item ASHWOOD_BUTTON;
+	public static Item HINOKI_BUTTON;
 
 	public static Item FUYUKI_DOOR;
 	public static Item MIYASHITA_SAKURA_DOOR;
 	public static Item ASHWOOD_DOOR;
+	public static Item HINOKI_DOOR;
 
 	public static Item FUYUKI_TRAPDOOR;
 	public static Item MIYASHITA_SAKURA_TRAPDOOR;
 	public static Item ASHWOOD_TRAPDOOR;
+	public static Item HINOKI_TRAPDOOR;
 
 	public static Item STRIPPED_FUYUKI_LOG;
 	public static Item STRIPPED_MIYASHITA_SAKURA_LOG;
 	public static Item STRIPPED_ASHWOOD_LOG;
+	public static Item STRIPPED_HINOKI_LOG;
 
 	public static Item STRIPPED_FUYUKI_WOOD;
 	public static Item STRIPPED_MIYASHITA_SAKURA_WOOD;
 	public static Item STRIPPED_ASHWOOD_WOOD;
+	public static Item STRIPPED_HINOKI_WOOD;
+
 	// fuck off
 	public static Item LABYRINTH_STONE;
 	public static Item COBBLED_LABYRINTH_STONE;
@@ -121,6 +138,9 @@ public class ItemRegistry {
 	public static Item CHISELED_LABYRINTH_STONE_STAIRS;
 	public static Item CHISELED_LABYRINTH_STONE_SLAB;
 
+	// oculi
+	public static Item CRYOCULUS;
+
 	public static void load() {
 		// empty sekai blocks
 		EMPTY_SEKAI_STONE = register("empty_sekai_stone", new BlockItem(BlockRegistry.EMPTY_SEKAI_STONE, new Item.Settings()));
@@ -138,11 +158,6 @@ public class ItemRegistry {
 		STUDIOPOLIS_TILE_PILLAR = register("studiopolis_tile_pillar", new BlockItem(BlockRegistry.STUDIOPOLIS_TILE_PILLAR, new Item.Settings()));
 		STUDIOPOLIS_TRUSS = register("studiopolis_truss", new BlockItem(BlockRegistry.STUDIOPOLIS_TRUSS, new Item.Settings()));
 		STUDIOPOLIS_LAMP = register("studiopolis_lamp", new BlockItem(BlockRegistry.STUDIOPOLIS_LAMP, new Item.Settings()));
-
-		// misc
-		WOODEN_MIPS_DOOR = register("wooden_mips_door", new BlockItem(BlockRegistry.WOODEN_MIPS_DOOR, new Item.Settings()));
-		SINGLE_STAR_WOODEN_MIPS_DOOR = register("single_star_wooden_mips_door", new BlockItem(BlockRegistry.SINGLE_STAR_WOODEN_MIPS_DOOR, new Item.Settings()));
-		METAL_MIPS_DOOR = register("metal_mips_door", new BlockItem(BlockRegistry.METAL_MIPS_DOOR, new Item.Settings()));
 
 
 		Vision.register();
@@ -170,6 +185,8 @@ public class ItemRegistry {
 		SoulFragmentDrop.register();
 
 		LosSpawnEggs.register();
+
+		ElementCrystals.registerCrystals();
 
 		// boss drops
 		PROJECTION_PYRO_DROP = register("projection_pyro_drop", new ProjectionPyroDrop());
@@ -240,6 +257,23 @@ public class ItemRegistry {
 		ASHWOOD_PRESSURE_PLATE = register("ashwood_pressure_plate", new BlockItem(BlockRegistry.ASHWOOD_PRESSURE_PLATE, new Item.Settings()));
 		ASHWOOD_BUTTON = register("ashwood_button", new BlockItem(BlockRegistry.ASHWOOD_BUTTON, new Item.Settings()));
 
+		// hinoki
+		HINOKI_LOG = register("hinoki_log", new BlockItem(BlockRegistry.HINOKI_LOG, new Item.Settings()));
+		HINOKI_WOOD = register("hinoki_wood", new BlockItem(BlockRegistry.HINOKI_WOOD, new Item.Settings()));
+		STRIPPED_HINOKI_LOG = register("stripped_hinoki_log", new BlockItem(BlockRegistry.STRIPPED_HINOKI_LOG, new Item.Settings()));
+		STRIPPED_HINOKI_WOOD = register("stripped_hinoki_wood", new BlockItem(BlockRegistry.STRIPPED_HINOKI_WOOD, new Item.Settings()));
+		HINOKI_LEAVES = register("hinoki_leaves", new BlockItem(BlockRegistry.HINOKI_LEAVES, new Item.Settings()));
+		HINOKI_SAPLING = register("hinoki_sapling", new BlockItem(BlockRegistry.HINOKI_SAPLING, new Item.Settings()));
+		HINOKI_PLANKS = register("hinoki_planks", new BlockItem(BlockRegistry.HINOKI_PLANKS, new Item.Settings()));
+		HINOKI_STAIRS = register("hinoki_stairs", new BlockItem(BlockRegistry.HINOKI_STAIRS, new Item.Settings()));
+		HINOKI_SLAB = register("hinoki_slab", new BlockItem(BlockRegistry.HINOKI_SLAB, new Item.Settings()));
+		HINOKI_FENCE = register("hinoki_fence", new BlockItem(BlockRegistry.HINOKI_FENCE, new Item.Settings()));
+		HINOKI_FENCE_GATE = register("hinoki_fence_gate", new BlockItem(BlockRegistry.HINOKI_FENCE_GATE, new Item.Settings()));
+		HINOKI_DOOR = register("hinoki_door", new BlockItem(BlockRegistry.HINOKI_DOOR, new Item.Settings()));
+		HINOKI_TRAPDOOR = register("hinoki_trapdoor", new BlockItem(BlockRegistry.HINOKI_TRAPDOOR, new Item.Settings()));
+		HINOKI_PRESSURE_PLATE = register("hinoki_pressure_plate", new BlockItem(BlockRegistry.HINOKI_PRESSURE_PLATE, new Item.Settings()));
+		HINOKI_BUTTON = register("hinoki_button", new BlockItem(BlockRegistry.HINOKI_BUTTON, new Item.Settings()));
+
 		// fucking piece of shit I hate you
 		LABYRINTH_STONE = register("labyrinth_stone", new BlockItem(BlockRegistry.LABYRINTH_STONE, new Item.Settings()));
 		COBBLED_LABYRINTH_STONE = register("cobbled_labyrinth_stone", new BlockItem(BlockRegistry.COBBLED_LABYRINTH_STONE, new Item.Settings()));
@@ -257,6 +291,8 @@ public class ItemRegistry {
 		CHISELED_LABYRINTH_STONE = register("chiseled_labyrinth_stone", new BlockItem(BlockRegistry.CHISELED_LABYRINTH_STONE, new Item.Settings()));
 		CHISELED_LABYRINTH_STONE_STAIRS = register("chiseled_labyrinth_stone_stairs", new BlockItem(BlockRegistry.CHISELED_LABYRINTH_STONE_STAIRS, new Item.Settings()));
 		CHISELED_LABYRINTH_STONE_SLAB = register("chiseled_labyrinth_stone_slab", new BlockItem(BlockRegistry.CHISELED_LABYRINTH_STONE_SLAB, new Item.Settings()));
+
+		CRYOCULUS = register("cryoculus", new BlockItem(BlockRegistry.CRYOCULUS, new Item.Settings()));
 	}
 
 	private static Item register(String registryName, Item item) {

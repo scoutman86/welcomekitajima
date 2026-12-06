@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "welcomekitajima:pyro_crystal_chunk"
+	},
+	{
+	  "item": "welcomekitajima:pyro_crystal_chunk"
+	},
+	{
+	  "item": "welcomekitajima:pyro_crystal_chunk"
+	}
+  ],
+  "result": {
+    "item": "welcomekitajima:pyro_crystal_gemstone",
+    "count": 1
+  }
+}

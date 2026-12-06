@@ -18,5 +18,7 @@ public class PaintingRegistry {
 		Registry.register(Registries.PAINTING_VARIANT, new Identifier(WelcomeKitajima.MODID, "watashi_wa_ame"), new PaintingVariant(64, 48));
 		Registry.register(Registries.PAINTING_VARIANT, new Identifier(WelcomeKitajima.MODID, "emu_is_meaning_smile"), new PaintingVariant(128, 128));
 		Registry.register(Registries.PAINTING_VARIANT, new Identifier(WelcomeKitajima.MODID, "mario_luigi"), new PaintingVariant(32, 32));
+		Registry.register(Registries.PAINTING_VARIANT, new Identifier(WelcomeKitajima.MODID, "cd_sonic"), new PaintingVariant(64, 48));
+		Registry.register(Registries.PAINTING_VARIANT, new Identifier(WelcomeKitajima.MODID, "it_will_be"), new PaintingVariant(64, 32));
 	}
 }

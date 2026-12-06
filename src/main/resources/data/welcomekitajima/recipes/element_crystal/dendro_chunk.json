@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "welcomekitajima:dendro_crystal_fragment"
+	},
+	{
+	  "item": "welcomekitajima:dendro_crystal_fragment"
+	},
+	{
+	  "item": "welcomekitajima:dendro_crystal_fragment"
+	}
+  ],
+  "result": {
+    "item": "welcomekitajima:dendro_crystal_chunk",
+    "count": 1
+  }
+}

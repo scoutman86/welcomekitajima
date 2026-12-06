@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "welcomekitajima:geo_crystal_sliver"
+	},
+	{
+	  "item": "welcomekitajima:geo_crystal_sliver"
+	},
+	{
+	  "item": "welcomekitajima:geo_crystal_sliver"
+	}
+  ],
+  "result": {
+    "item": "welcomekitajima:geo_crystal_fragment",
+    "count": 1
+  }
+}

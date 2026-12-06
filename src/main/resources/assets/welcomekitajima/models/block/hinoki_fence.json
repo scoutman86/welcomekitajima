@@ -1,0 +1,8 @@
+{
+  "parent": "block/fence_side",
+  "textures": {
+    "texture": "welcomekitajima:block/hinoki_planks",
+    "particle": "welcomekitajima:block/hinoki_planks"
+  },
+  "render_type": "solid"
+}

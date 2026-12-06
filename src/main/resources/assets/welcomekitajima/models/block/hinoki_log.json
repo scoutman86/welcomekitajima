@@ -1,0 +1,13 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "welcomekitajima:block/hinoki_log_top",
+    "up": "welcomekitajima:block/hinoki_log_top",
+    "north": "welcomekitajima:block/hinoki_log",
+    "east": "welcomekitajima:block/hinoki_log",
+    "south": "welcomekitajima:block/hinoki_log",
+    "west": "welcomekitajima:block/hinoki_log",
+    "particle": "welcomekitajima:block/hinoki_log_top"
+  },
+  "render_type": "solid"
+}

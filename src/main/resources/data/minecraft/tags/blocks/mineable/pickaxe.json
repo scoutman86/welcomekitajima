@@ -13,7 +13,6 @@
     "welcomekitajima:smooth_studiopolis_concrete_slab",
     "welcomekitajima:studiopolis_tile_pillar",
     "welcomekitajima:studiopolis_truss",
-    "welcomekitajima:metal_mips_door",
 	"welcomekitajima:labyrinth_stone",
 	"welcomekitajima:cobbled_labyrinth_stone",
 	"welcomekitajima:cobbled_labyrinth_stone_slab",
@@ -27,18 +26,7 @@
 	"welcomekitajima:polished_labyrinth_stone_tiles",
 	"welcomekitajima:polished_labyrinth_stone_tile_slab",
 	"welcomekitajima:polished_labyrinth_stone_tile_stairs",
-	"welcomekitajima:mossy_labyrinth_stone",
-	"welcomekitajima:mossy_cobbled_labyrinth_stone",
-	"welcomekitajima:mossy_cobbled_labyrinth_stone_slab",
-	"welcomekitajima:mossy_cobbled_labyrinth_stone_stairs",
-	"welcomekitajima:mossy_polished_labyrinth_stone",
-	"welcomekitajima:mossy_polished_labyrinth_stone_slab",
-	"welcomekitajima:mossy_polished_labyrinth_stone_stairs",
-	"welcomekitajima:mossy_polished_labyrinth_stone_bricks",
-	"welcomekitajima:mossy_polished_labyrinth_stone_brick_slab",
-	"welcomekitajima:mossy_polished_labyrinth_stone_brick_stairs",
-	"welcomekitajima:mossy_polished_labyrinth_stone_tiles",
-	"welcomekitajima:mossy_polished_labyrinth_stone_tile_slab",
-	"welcomekitajima:mossy_polished_labyrinth_stone_tile_stairs"
+	"welcomekitajima:ice_crystal",
+	"welcomekitajima:peridot_cluster"
   ]
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "welcomekitajima:block/miyashita_sakura_sapling"
+  }
+}

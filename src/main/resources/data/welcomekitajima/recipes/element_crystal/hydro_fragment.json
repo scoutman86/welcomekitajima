@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "welcomekitajima:hydro_crystal_sliver"
+	},
+	{
+	  "item": "welcomekitajima:hydro_crystal_sliver"
+	},
+	{
+	  "item": "welcomekitajima:hydro_crystal_sliver"
+	}
+  ],
+  "result": {
+    "item": "welcomekitajima:hydro_crystal_fragment",
+    "count": 1
+  }
+}

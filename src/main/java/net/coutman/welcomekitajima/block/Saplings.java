@@ -24,9 +24,15 @@ public class Saplings {
             AbstractBlock.Settings.copy(Blocks.DARK_OAK_SAPLING)
     );
 
+    public static Block HINOKI_SAPLING =  new SaplingBlock(
+            new TreeRegistry.HinokiTreeGrower(),
+            AbstractBlock.Settings.copy(Blocks.OAK_SAPLING)
+    );
+
     public static void clientInit() {
         BlockRenderLayerMap.INSTANCE.putBlock(FUYUKI_SAPLING, RenderLayer.getCutoutMipped());
         BlockRenderLayerMap.INSTANCE.putBlock(MIYASHITA_SAKURA_SAPLING, RenderLayer.getCutoutMipped());
         BlockRenderLayerMap.INSTANCE.putBlock(ASHWOOD_SAPLING, RenderLayer.getCutoutMipped());
+        BlockRenderLayerMap.INSTANCE.putBlock(HINOKI_SAPLING, RenderLayer.getCutoutMipped());
     }
 }

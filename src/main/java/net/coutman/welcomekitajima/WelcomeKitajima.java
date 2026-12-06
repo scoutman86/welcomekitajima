@@ -19,10 +19,11 @@ public class WelcomeKitajima implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		LOGGER.info("Welcome to Kitajima!");
+		LOGGER.info("Welcome to Kitajima is initializing...");
 		CreativeTabRegistry.load();
 		WoodRegistry.registerWoodTypes();
 		BlockRegistry.load();
+		BlockEntityRegistry.load();
 		ItemRegistry.load();
 		EntityRegistry.load();
 		PaintingRegistry.load();
@@ -31,5 +32,6 @@ public class WelcomeKitajima implements ModInitializer {
 		BiomeRegistry.loadEndBiomes();
 		Registry.register(Registries.ENCHANTMENT, new Identifier(WelcomeKitajima.MODID, "fanfare"), FANFARE);
 		ServerLifecycleEvents.SERVER_STARTING.register(BiomeRegistry::load);
+		LOGGER.info("Welcome to Kitajima!");
 	}
 }

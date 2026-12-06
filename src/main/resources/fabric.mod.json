@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "welcomekitajima",
-  "version": "3.0.0",
+  "version": "3.0.0-pre",
   "name": "Welcome to Kitajima Server Mod",
-  "description": "The official server-specific mod for the Welcome to Kitajima Project Minecraft server. Druzhna.",
+  "description": "The official server-specific mod for the Welcome to Kitajima Project Minecraft server. We love Airi.",
   "authors": [
     "coutman"
   ],
@@ -16,6 +16,9 @@
   "accessWidener": "welcomekitajima.accesswidener",
   "environment": "*",
   "entrypoints": {
+    "fabric-datagen": [
+      "net.coutman.welcomekitajima.WelcomeKitajimaDatagen"
+    ],
     "main": [
       "net.coutman.welcomekitajima.WelcomeKitajima"
     ],

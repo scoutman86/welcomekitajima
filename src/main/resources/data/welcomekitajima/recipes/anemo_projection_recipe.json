@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "welcomekitajima:anemo_crystal_gemstone"
+    },
+    "^": {
+      "item": "minecraft:iron_ingot"
+    },
+	"$": {
+      "item": "welcomekitajima:transform_essence"
+    }
+  },
+  "pattern": [
+    "  ^",
+    "^# ",
+    "$^ "
+  ],
+  "result": {
+    "item": "welcomekitajima:anemo_projection"
+  },
+  "show_notification": true
+}

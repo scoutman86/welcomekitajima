@@ -23,6 +23,11 @@ public class WoodRegistry {
     public static final WoodType ASHWOOD_WOOD_TYPE = WoodTypeBuilder.copyOf(WoodType.OAK)
             .register(new Identifier(WelcomeKitajima.MODID, "ashwood"), ASHWOOD_SET_TYPE);
 
+    public static final BlockSetType HINOKI_SET_TYPE = BlockSetTypeBuilder.copyOf(BlockSetType.OAK)
+            .build(new Identifier(WelcomeKitajima.MODID, "hinoki"));
+    public static final WoodType HINOKI_WOOD_TYPE = WoodTypeBuilder.copyOf(WoodType.OAK)
+            .register(new Identifier(WelcomeKitajima.MODID, "hinoki"), HINOKI_SET_TYPE);
+
     public static void registerWoodTypes() {
 
 

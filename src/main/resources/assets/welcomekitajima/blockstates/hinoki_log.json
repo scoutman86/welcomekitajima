@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "welcomekitajima:block/hinoki_log",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "welcomekitajima:block/hinoki_log"
+    },
+    "axis=z": {
+      "model": "welcomekitajima:block/hinoki_log",
+      "x": 90
+    }
+  }
+}

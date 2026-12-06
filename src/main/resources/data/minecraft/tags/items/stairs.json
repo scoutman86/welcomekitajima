@@ -6,13 +6,10 @@
 	"welcomekitajima:fuyuki_stairs",
 	"welcomekitajima:miyashita_sakura_stairs",
 	"welcomekitajima:ashwood_stairs",
+	"welcomekitajima:hinoki_stairs",
 	"welcomekitajima:cobbled_labyrinth_stone_stairs",
 	"welcomekitajima:polished_labyrinth_stone_stairs",
 	"welcomekitajima:polished_labyrinth_stone_brick_stairs",
-	"welcomekitajima:polished_labyrinth_stone_tile_stairs",
-	"welcomekitajima:mossy_cobbled_labyrinth_stone_stairs",
-	"welcomekitajima:mossy_polished_labyrinth_stone_stairs",
-	"welcomekitajima:mossy_polished_labyrinth_stone_brick_stairs",
-	"welcomekitajima:mossy_polished_labyrinth_stone_tile_stairs"
+	"welcomekitajima:polished_labyrinth_stone_tile_stairs"
   ]
 }

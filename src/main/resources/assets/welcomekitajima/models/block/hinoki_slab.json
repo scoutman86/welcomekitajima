@@ -1,0 +1,10 @@
+{
+  "parent": "block/slab",
+  "textures": {
+    "particle": "welcomekitajima:block/hinoki_planks",
+    "bottom": "welcomekitajima:block/hinoki_planks",
+    "top": "welcomekitajima:block/hinoki_planks",
+    "side": "welcomekitajima:block/hinoki_planks"
+  },
+  "render_type": "solid"
+}

@@ -1,5 +1,5 @@
 {
-  "parent": "item/crossbow",
+  "parent": "builtin/entity",
   "textures": {
     "layer0": "welcomekitajima:item/catalyst/shotgun"
   },

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "welcomekitajima:cryo_crystal_gemstone"
+    },
+    "^": {
+      "item": "minecraft:iron_ingot"
+    },
+	"$": {
+      "item": "welcomekitajima:transform_essence"
+    }
+  },
+  "pattern": [
+    "  ^",
+    "^# ",
+    "$^ "
+  ],
+  "result": {
+    "item": "welcomekitajima:cryo_projection"
+  },
+  "show_notification": true
+}

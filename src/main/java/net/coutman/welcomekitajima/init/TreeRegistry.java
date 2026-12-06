@@ -22,6 +22,11 @@ public class TreeRegistry {
             RegistryKeys.CONFIGURED_FEATURE,
             new Identifier(WelcomeKitajima.MODID, "ashwood")
     );
+    public static final RegistryKey<ConfiguredFeature<?, ?>> HINOKI_TREE = RegistryKey.of(
+            RegistryKeys.CONFIGURED_FEATURE,
+            new Identifier(WelcomeKitajima.MODID, "hinoki")
+    );
+
 
     public static class FuyukiGrower extends SaplingGenerator {
         @Nullable
@@ -42,6 +47,13 @@ public class TreeRegistry {
         @Override
         protected RegistryKey<ConfiguredFeature<?, ?>> getTreeFeature(Random random, boolean hasFlowers) {
             return ASHWOOD_TREE;
+        }
+    }
+    public static class HinokiTreeGrower extends SaplingGenerator {
+        @Nullable
+        @Override
+        protected RegistryKey<ConfiguredFeature<?, ?>> getTreeFeature(Random random, boolean hasFlowers) {
+            return HINOKI_TREE;
         }
     }
 }
